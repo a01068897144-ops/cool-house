@@ -8,7 +8,7 @@
 
 ## 웹사이트
 
-GitHub Pages로 배포됩니다: <https://a01068897144-ops.github.io/coolhouse/>
+GitHub Pages로 배포됩니다: <https://a01068897144-ops.github.io/cool-house/>
 
 ## 구성
 
