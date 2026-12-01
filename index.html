@@ -214,6 +214,28 @@
     background:linear-gradient(100deg,var(--sky-400),#7DD3FC 60%,#E0F2FE);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
+  /* 신품·중고 판매 강조 (히어로 첫 화면) */
+  .hero__sale{
+    display:inline-flex;align-items:center;gap:12px;margin-top:22px;max-width:100%;
+    padding:11px 16px 11px 12px;border-radius:15px;
+    background:linear-gradient(100deg,rgba(245,166,35,.22),rgba(245,166,35,.05) 72%);
+    border:1px solid rgba(245,166,35,.52);
+    box-shadow:0 16px 34px -22px rgba(0,0,0,.9);
+    transition:border-color .18s ease,background .18s ease,transform .18s ease;
+  }
+  .hero__sale:hover{border-color:rgba(245,166,35,.9);background:linear-gradient(100deg,rgba(245,166,35,.3),rgba(245,166,35,.09) 72%);transform:translateY(-2px)}
+  .hero__sale-ico{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;
+    background:linear-gradient(150deg,#F5A623,#FFD37A);color:#3D2500;
+    box-shadow:0 8px 18px -10px rgba(245,166,35,.9);
+  }
+  .hero__sale-ico .icon{width:20px;height:20px;stroke-width:2.2}
+  .hero__sale-body{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+  .hero__sale-title{font-size:16.5px;font-weight:900;color:#fff;letter-spacing:-.03em}
+  .hero__sale-title b{color:#FFD37A}
+  .hero__sale-sub{font-size:13px;font-weight:600;color:#F3D6A4;letter-spacing:-.01em}
+  .hero__sale-arrow{width:16px;height:16px;color:var(--gold);stroke-width:2.4;margin-left:2px}
+
   .hero__oneq{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:22px}
   .hero__oneq-badge{
     display:inline-flex;align-items:center;gap:8px;
@@ -748,6 +770,12 @@
     .hero__kicker{margin-top:16px;font-size:12px;gap:7px}
     .hero__kicker::before{width:16px}
     .hero__oneq{margin-top:18px;gap:9px}
+    .hero__sale{margin-top:18px;padding:10px 13px 10px 10px;gap:10px}
+    .hero__sale-ico{width:34px;height:34px;border-radius:10px}
+    .hero__sale-ico .icon{width:18px;height:18px}
+    .hero__sale-title{font-size:15px}
+    .hero__sale-sub{font-size:12px}
+    .hero__sale-arrow{display:none}
     .hero__oneq-badge{font-size:13.5px;padding:8px 15px}
     .hero__oneq-badge .icon{width:14px;height:14px}
     .hero__oneq-txt{font-size:13.5px}
@@ -988,6 +1016,15 @@
         <em>모든 작업을 한곳에서</em>
       </h1>
 
+      <a class="hero__sale" href="#services" aria-label="신품·중고 에어컨 판매 안내 보기">
+        <span class="hero__sale-ico"><svg class="icon" aria-hidden="true"><use href="#i-sale"/></svg></span>
+        <span class="hero__sale-body">
+          <span class="hero__sale-title">신품·중고 <b>에어컨 판매</b></span>
+          <span class="hero__sale-sub">새 제품부터 중고까지, 설치까지 한 번에</span>
+        </span>
+        <svg class="icon hero__sale-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+
       <div class="hero__oneq">
         <span class="hero__oneq-badge">
           <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>원큐써비스
@@ -996,7 +1033,7 @@
       </div>
 
       <p class="hero__lead">
-        서울 동작구 신대방동에서 <b>쿨하우스 에어컨 홈케어</b>가 <b>판매·이전·설치·철거·운반·수리·냉매 충전·분해 청소</b>까지 직접 합니다.
+        서울 동작구 신대방동에서 <b>쿨하우스 에어컨 홈케어</b>가 <b>신품·중고 에어컨 판매</b>부터 이전·설치·철거·운반·수리·냉매 충전·분해 청소까지 직접 합니다.
         공조냉동국가자격증과 삼성전자 냉·난방기 설치 자격증을 보유한 사장님이
         <b>투명한 정찰제</b>로 방문 견적부터 마무리까지 책임집니다.
       </p>
