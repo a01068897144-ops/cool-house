@@ -1145,7 +1145,7 @@
   .adm__foot .adm__btn--primary{flex:1.7}
   .adm__foot .adm__status{margin:0 0 8px}
   .adm__step{display:flex;gap:10px;margin-top:10px;font-size:13.5px;line-height:1.6;color:#33485F}
-  .adm__step b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--navy-800);color:#fff;font-size:12px;display:grid;place-items:center}
+  .adm__step > b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--navy-800);color:#fff;font-size:12px;display:grid;place-items:center}
   .adm__kv{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center;margin-top:8px;font-size:13px}
   .adm__kv span{color:var(--muted);font-weight:700}
   .adm__link{color:var(--sky-700);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
@@ -3083,7 +3083,7 @@
     var S = data.sale || (data.sale = { items: [] });
     var h = '<p class="adm__hint"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>' +
       '<span>판매 중인 매물만 손님 화면에 나옵니다. 판매되면 체크를 꺼서 숨기면 됩니다.</span></p>';
-    h += fieldRow('섹션 제목', 'sale.title', S.title, { type: 'textarea', raw: true, hint: '줄바꿈은 <br>' });
+    h += fieldRow('섹션 제목', 'sale.title', S.title, { type: 'textarea', raw: true, hint: '줄을 바꿀 곳에 <br>' });
     h += fieldRow('섹션 설명', 'sale.desc', S.desc, { type: 'textarea' });
     h += (S.items || []).map(saleEditor).join('');
     h += '<button class="adm__btn adm__btn--primary" type="button" data-act="addsale" style="width:100%"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>매물 추가</button>';
@@ -3132,7 +3132,7 @@
     h += '</div></div>';
 
     h += '<div class="adm__card is-open"><button class="adm__cardhead" type="button" data-act="toggle" data-i="b_about"><span><b>About 문구</b><small>에어컨은 설치에서 갈립니다</small></span><span class="adm__chev"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button><div class="adm__cardbody">';
-    h += fieldRow('About 제목', 'site.about.title', s.about.title, { type: 'textarea', raw: true, hint: '줄바꿈은 <br>' });
+    h += fieldRow('About 제목', 'site.about.title', s.about.title, { type: 'textarea', raw: true, hint: '줄을 바꿀 곳에 <br>' });
     h += fieldRow('About 본문', 'site.about.desc', s.about.desc, { type: 'textarea' });
     h += '</div></div>';
 
