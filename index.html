@@ -2751,7 +2751,28 @@
   };
 
   /* ------------------------------------------------------- delegated UI */
+  function closeLightbox() {
+    var box = document.getElementById('saleLightbox');
+    if (!box || box.hidden) return;
+    box.hidden = true;
+    var img = box.querySelector('img');
+    if (img) img.removeAttribute('src');
+    document.body.classList.remove('is-locked');
+    var last = document.querySelector('[data-shot]:focus') || null;
+    if (last) last.blur();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
   document.addEventListener('click', function (e) {
+    var box = document.getElementById('saleLightbox');
+    if (box && !box.hidden && (e.target.closest('.lightbox__close') || e.target === box)) {
+      e.preventDefault();
+      closeLightbox();
+      return;
+    }
     var jump = e.target.closest('[data-tab-jump]');
     if (jump) {
       var key = jump.getAttribute('data-tab-jump');
