@@ -1072,8 +1072,8 @@
   .adm__cardhead b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--navy-800)}
   .adm__cardhead small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
   .adm__chev{margin-left:auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--sky-50);color:var(--sky-700);flex:none;transition:transform .2s ease}
-  .adm__chev .icon{width:14px;height:14px;stroke-width:2.6}
-  .adm__card.is-open .adm__chev{transform:rotate(180deg)}
+  .adm__chev .icon{width:14px;height:14px;stroke-width:2.6;transform:rotate(90deg);transition:transform .2s ease}
+  .adm__card.is-open .adm__chev .icon{transform:rotate(-90deg)}
   .adm__cardbody{display:none;padding:2px 12px 14px;border-top:1px solid var(--line)}
   .adm__card.is-open .adm__cardbody{display:block}
   .adm__field{margin-top:12px}
@@ -3437,7 +3437,6 @@
   /* ---- 저장 ---- */
   function cleanForSave(obj) {
     var o = clone(obj);
-    delete o._draft; delete o._draftAt;
     (o.sale && o.sale.items || []).forEach(function (it) { delete it.tagsText; delete it.pointsText; });
     (o.prices && o.prices.tabs || []).forEach(function (t) {
       (t.cards || []).forEach(function (c) { if (c.priceText === '') delete c.priceText; });
@@ -3492,7 +3491,9 @@
   }
 
   function jsonText() {
-    return JSON.stringify(cleanForSave(data), null, 2) + '\n';
+    var o = cleanForSave(data);
+    delete o._draft; delete o._draftAt;
+    return JSON.stringify(o, null, 2) + '\n';
   }
 
   function b64utf8(str) {
