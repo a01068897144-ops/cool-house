@@ -2513,6 +2513,21 @@
     if (d) d.textContent = ab.desc || '';
   }
 
+  function fmtTime(iso) {
+    if (!iso) return '-';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso).replace('T', ' ').slice(0, 16);
+    try {
+      var parts = d.toLocaleString('ko-KR', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      });
+      return parts.replace(/\.\s?$/, '');
+    } catch (e) {
+      return String(iso).replace('T', ' ').slice(0, 16);
+    }
+  }
+
   function minutesOf(hhmm) {
     var m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || '').trim());
     if (!m) return null;
@@ -2854,7 +2869,7 @@
       data._draftAt = new Date().toISOString();
       writeLocal(data);
       var el = $('#admDraftNote');
-      if (el) el.textContent = '내 화면 미리보기로 저장해 두었습니다 (아직 홈페이지에는 반영 전)';
+      if (el) el.textContent = '아직 홈페이지에는 반영되지 않았습니다 · [저장]을 누르면 실제 홈페이지가 바뀝니다';
     }, 700);
   }
 
@@ -3156,7 +3171,7 @@
 
     h += '<div class="adm__card is-open"><button class="adm__cardhead" type="button" data-act="toggle" data-i="g3"><span><b>지금 저장된 상태</b><small>마지막 저장 시각</small></span><span class="adm__chev"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button><div class="adm__cardbody">';
     h += '<div class="adm__kv"><span>버전</span><div>' + esc(data.version || 1) + '</div></div>';
-    h += '<div class="adm__kv"><span>마지막 저장</span><div>' + esc((data.updated || '').replace('T', ' ').slice(0, 16)) + '</div></div>';
+    h += '<div class="adm__kv"><span>마지막 저장</span><div>' + esc(fmtTime(data.updated)) + '</div></div>';
     h += '<div class="adm__row" style="margin-top:10px"><button class="adm__btn adm__btn--mini" type="button" data-act="reloadremote">홈페이지에 저장된 내용 다시 불러오기</button></div>';
     h += '</div></div>';
     box.innerHTML = h;
@@ -3176,11 +3191,11 @@
     var note = $('#admDraftNote');
     if (note) {
       note.textContent = data._draft
-        ? '저장하지 않은 편집이 있습니다 · [저장]을 눌러야 홈페이지에 반영됩니다'
-        : '저장된 내용입니다';
+        ? '아직 홈페이지에는 반영되지 않았습니다 · [저장]을 누르면 실제 홈페이지가 바뀝니다'
+        : '홈페이지에 저장된 내용입니다';
     }
     var sv = $('#admSavedAt');
-    if (sv) sv.textContent = (data.updated || '').replace('T', ' ').slice(0, 16);
+    if (sv) sv.textContent = fmtTime(data.updated);
   }
 
   function switchAdminTab(name) {
