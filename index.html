@@ -1156,6 +1156,58 @@
     .adm__body{max-width:820px;margin-inline:auto;width:100%}
     .adm__two{grid-template-columns:1fr 1fr 1fr}
   }
+
+  /* ===== 시안 2 · 히어로 배경형 ===== */
+  .hero--photo{
+    padding:0;overflow:hidden;
+    background:linear-gradient(180deg,#06182F 0%,#0B2545 100%);
+  }
+  .hero--photo::after{display:none}
+  .hero__photo{position:absolute;inset:0;overflow:hidden}
+  .hero__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block}
+  .hero__scrim{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(to top,rgba(4,17,34,.98) 0%,rgba(4,17,34,.94) 22%,rgba(5,20,40,.72) 45%,rgba(6,24,47,.22) 66%,rgba(6,24,47,0) 82%),
+      linear-gradient(to right,rgba(4,17,34,.72) 0%,rgba(4,17,34,.3) 38%,rgba(4,17,34,0) 62%);
+  }
+  .hero__photo-inner{
+    position:relative;z-index:2;
+    min-height:max(740px,calc(100vh - 68px));
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding-top:40px;padding-bottom:30px;
+  }
+  .hero--photo .hero__copy{max-width:700px}
+  .hero--photo .hero__title{font-size:clamp(30px,3.2vw,41px);margin-top:12px;line-height:1.24;text-shadow:0 2px 22px rgba(0,0,0,.5)}
+  .hero--photo .hero__lead{display:none}
+  .hero--photo .hero__kicker{display:none}
+  .hero--photo .hero__oneq{display:none}
+  .hero--photo .hero__trust{display:none}
+  .hero--photo .hero__sale{display:none}
+  .hero--photo .hero__assure{display:none}
+  .hero--photo .hero__actions{margin-top:20px}
+  .hero--photo .hero__actions .btn{padding:14px 24px;font-size:16px}
+  .hero--photo + .infostrip{margin-top:0;padding-top:22px;background:#fff}
+  @media (max-width:960px){
+    .hero--photo{background:linear-gradient(180deg,#0B2545 0%,#06182F 100%)}
+    .hero--photo .hero__kicker{display:flex}
+    .hero--photo .hero__oneq{display:flex}
+    .hero--photo .hero__trust{display:flex}
+    .hero--photo .hero__sale{display:block}
+    .hero--photo .hero__lead{display:block;margin-top:16px}
+    .hero--photo .hero__assure{display:flex;font-size:13.5px}
+    .hero__photo{position:relative;inset:auto}
+    .hero__photo img{height:auto;width:100%;object-fit:contain}
+    .hero__scrim{display:none}
+    .hero__photo::after{
+      content:'';position:absolute;left:0;right:0;bottom:0;height:38%;pointer-events:none;
+      background:linear-gradient(to bottom,rgba(11,37,69,0) 0%,rgba(11,37,69,.72) 55%,#0B2545 100%);
+    }
+    .hero__photo-inner{min-height:0;margin-top:-58px;padding-bottom:44px}
+    .hero--photo .hero__copy{max-width:none}
+    .hero--photo .hero__title{font-size:clamp(29px,8.4vw,38px)}
+  }
+
 </style>
     <script type="application/ld+json">
 {
@@ -1293,21 +1345,15 @@
 
 <main>
 
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="hero__flow" aria-hidden="true">
-    <svg viewBox="0 0 700 700" fill="none" stroke="currentColor" stroke-width="1.6">
-      <circle cx="560" cy="150" r="230" opacity=".22"/>
-      <circle cx="560" cy="150" r="170" opacity=".16"/>
-      <circle cx="560" cy="150" r="110" opacity=".1"/>
-      <path d="M40 470c120-40 180-120 250-120s120 70 210 70" opacity=".3"/>
-      <path d="M20 520c130-40 190-120 262-120s126 70 220 70" opacity=".22"/>
-      <path d="M0 570c140-40 200-118 276-118s130 68 228 68" opacity=".14"/>
-    </svg>
+<!-- ============ HERO (시안 2 · 히어로 배경형) ============ -->
+<section class="hero hero--photo">
+  <div class="hero__photo">
+    <img src="./images/owner-install.webp" alt="에어컨설치판매점 쿨하우스 대표가 벽걸이 에어컨을 직접 시공하는 모습" width="1200" height="959">
   </div>
+  <div class="hero__scrim" aria-hidden="true"></div>
 
-  <div class="wrap hero__grid">
-    <div>
+  <div class="wrap hero__photo-inner">
+    <div class="hero__copy">
       <div class="hero__badge">
         <span class="stars" aria-hidden="true">
           <svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg>
@@ -1331,14 +1377,8 @@
         <svg class="icon hero__sale-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
 
-      <div class="hero__oneq">
-        <span class="hero__oneq-badge">
-          <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>원큐써비스
-        </span>
-        <span class="hero__oneq-txt">전화 <b>한 통</b>이면, 나머지는 쿨하우스가 알아서</span>
-      </div>
-
-      <p class="hero__lead" id="heroLead">        서울 동작구 신대방동에서 <b>쿨하우스 에어컨 홈케어</b>가 <b>신품·중고 에어컨 판매</b>부터 이전·설치·철거·운반·수리·냉매 충전·분해 청소까지 직접 합니다.
+      <p class="hero__lead" id="heroLead">
+        서울 동작구 신대방동에서 <b>쿨하우스 에어컨 홈케어</b>가 <b>신품·중고 에어컨 판매</b>부터 이전·설치·철거·운반·수리·냉매 충전·분해 청소까지 직접 합니다.
         공조냉동국가자격증과 삼성전자 냉·난방기 설치 자격증을 보유한 사장님이
         <b>투명한 정찰제</b>로 방문 견적부터 마무리까지 책임집니다.</p>
 
@@ -1357,7 +1397,8 @@
         </button>
       </div>
 
-      <p class="hero__assure" id="heroAssure">        <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+      <p class="hero__assure" id="heroAssure">
+        <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
         <span data-txt="hours">연중무휴 09:30 ~ 22:00</span> · 전화 상담을 가장 추천드립니다</p>
 
       <ul class="hero__trust">
@@ -1366,41 +1407,8 @@
         <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>사업자등록증 보유</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg>서울사랑상품권</li>
       </ul>
-    </div>
 
-    <aside class="score-card" aria-label="쿨하우스 신뢰 지표">
-      <div class="score-card__top"><span class="dot" aria-hidden="true"></span>당근 동네업체에서 검증된 매장</div>
-      <div class="score-card__main">
-        <div class="score-card__score">4.9<span>/5</span></div>
-        <div>
-          <div class="score-card__stars" aria-hidden="true">
-            <svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg>
-          </div>
-          <p class="score-card__sub">실제 이용 고객이 남긴 평가입니다</p>
-        </div>
-      </div>
-      <div class="score-card__stats">
-        <div class="stat">
-          <div class="stat__num" data-count="329">329<span>개</span></div>
-          <div class="stat__label">고객 후기</div>
-        </div>
-        <div class="stat">
-          <div class="stat__num" data-count="834">834<span>명</span></div>
-          <div class="stat__label">단골 고객</div>
-        </div>
-      </div>
-      <ul class="score-card__list">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>공조냉동국가자격증 보유</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>삼성전자 냉·난방기 설치 자격증</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>사업자등록증 보유 · 서울사랑상품권 사용</li>
-      </ul>
-      <div class="score-card__foot">
-        <span>지금 바로 상담 가능</span>
-        <a href="tel:01068897144" data-tel="phone" style="display:inline-flex;align-items:center;gap:6px;color:#fff">
-          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-txt="phone">010-6889-7144</span>
-        </a>
-      </div>
-    </aside>
+    </div>
   </div>
 </section>
 
