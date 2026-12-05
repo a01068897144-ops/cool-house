@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>쿨하우스 작업장부</title>
+<meta name="description" content="쿨하우스 에어컨 설치·청소 작업장부 — 일정, 금액, 미수금을 폰에서 바로 관리합니다.">
+<meta name="theme-color" content="#12365C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="쿨하우스장부">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root {
+    --bg: #F3F5F8;
+    --surface: #FFFFFF;
+    --surface-2: #EEF2F6;
+    --border: #DCE3EC;
+    --text: #111827;
+    --text-sub: #5B6678;
+    --navy: #12365C;
+    --blue: #2563EB;
+    --blue-soft: #DBEAFE;
+    --green: #059669;
+    --green-soft: #D1FAE5;
+    --amber: #D97706;
+    --amber-soft: #FEF3C7;
+    --red: #DC2626;
+    --red-soft: #FEE2E2;
+    --shadow: 0 2px 10px rgba(18, 54, 92, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0E131A;
+      --surface: #171E28;
+      --surface-2: #1F2836;
+      --border: #2B3648;
+      --text: #F3F6FA;
+      --text-sub: #9AA6B8;
+      --navy: #60A5FA;
+      --blue: #3B82F6;
+      --blue-soft: rgba(59, 130, 246, 0.18);
+      --green: #34D399;
+      --green-soft: rgba(16, 185, 129, 0.18);
+      --amber: #FBBF24;
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --red: #F87171;
+      --red-soft: rgba(239, 68, 68, 0.18);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 14px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #12365C;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.3px;
+  }
+  .month-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+  .month-nav button {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 15px;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 999px;
+  }
+  .month-nav button:active { background: var(--surface-2); }
+  .month-label {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 74px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .sum-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 10px;
+    box-shadow: var(--shadow);
+  }
+  .sum-label {
+    font-size: 11px;
+    color: var(--text-sub);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .sum-val {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    word-break: keep-all;
+  }
+  .sum-val.unpaid { color: var(--amber); }
+  .sum-val.paid { color: var(--green); }
+  .sum-sub {
+    font-size: 11px;
+    color: var(--text-sub);
+    margin-top: 2px;
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .search-row {
+    display: flex;
+    gap: 8px;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--blue); }
+  .btn-add {
+    border: none;
+    background: #12365C;
+    color: #fff;
+    border-radius: 12px;
+    padding: 0 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-add:active { opacity: 0.9; }
+
+  .chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  @media (prefers-color-scheme: dark) {
+    .chip.active { color: #0E131A; }
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 700px) {
+    .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .job-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .job-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .job-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .job-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-sub);
+    font-weight: 600;
+  }
+  .cat-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .pill {
+    border: none;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill.todo { background: var(--surface-2); color: var(--text-sub); }
+  .pill.done { background: var(--green-soft); color: var(--green); }
+  .pill.unpaid { background: var(--amber-soft); color: var(--amber); }
+  .pill.paid { background: var(--blue-soft); color: var(--blue); }
+
+  .job-title {
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tel-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--blue);
+    text-decoration: none;
+    background: var(--blue-soft);
+    padding: 3px 9px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .job-addr {
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+  .job-detail {
+    font-size: 14px;
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .job-memo {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-top: 3px;
+  }
+  .job-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--border);
+  }
+  .job-amount {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .job-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-sm {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-sm.danger {
+    border-color: var(--red);
+    color: var(--red);
+    background: var(--red-soft);
+  }
+
+  .empty {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    padding: 36px 18px;
+    text-align: center;
+    grid-column: 1 / -1;
+  }
+  .empty p { margin: 0 0 14px; color: var(--text-sub); font-size: 14px; }
+
+  /* 데이터 백업 · 복원 */
+  .data-tools {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px 14px;
+    box-shadow: var(--shadow);
+  }
+  .data-tools-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .data-tools-title .ico { font-size: 15px; }
+  .data-tools-sub {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-top: 5px;
+    line-height: 1.55;
+  }
+  .data-tools-meta {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 11px;
+    color: var(--text-sub);
+    margin-top: 9px;
+  }
+  .data-tools-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .data-tools-actions button {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 11px;
+    padding: 12px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .data-tools-actions button.primary {
+    background: #12365C;
+    border-color: #12365C;
+    color: #fff;
+  }
+  .data-tools-actions button:active { opacity: 0.88; }
+  .data-tools-status {
+    font-size: 12px;
+    color: var(--green);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  .data-tools-status.error { color: var(--red); }
+  .data-tools-status:empty { display: none; }
+  .data-tools-note {
+    font-size: 11px;
+    color: var(--text-sub);
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    line-height: 1.55;
+  }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+  }
+  .modal-bg.open { display: flex; }
+  @media (min-width: 640px) {
+    .modal-bg { align-items: center; padding: 16px; }
+  }
+  .modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 640px) {
+    .modal { border-radius: 20px; padding-bottom: 20px; }
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .modal-head h2 { margin: 0; font-size: 18px; }
+  .btn-close {
+    border: none;
+    background: var(--surface-2);
+    color: var(--text);
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .field { margin-bottom: 11px; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-bottom: 5px;
+  }
+  .field input, .field textarea {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 14px;
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--blue); }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .preset-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .preset {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .preset.sel {
+    background: var(--blue-soft);
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+  .btn-save {
+    width: 100%;
+    border: none;
+    background: #12365C;
+    color: #fff;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-badge">❄️</div>
+      <h1>쿨하우스 작업장부</h1>
+    </div>
+    <div class="month-nav">
+      <button type="button" id="prevMonth" aria-label="이전 달">◀</button>
+      <span class="month-label" id="monthLabel" title="누르면 전체/월별 전환"></span>
+      <button type="button" id="nextMonth" aria-label="다음 달">▶</button>
+    </div>
+  </div>
+
+  <div class="summary">
+    <div class="sum-card">
+      <div class="sum-label">입금 완료</div>
+      <div class="sum-val paid" id="sumPaid">0원</div>
+      <div class="sum-sub" id="sumPaidCnt">0건</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">미수금</div>
+      <div class="sum-val unpaid" id="sumUnpaid">0원</div>
+      <div class="sum-sub" id="sumUnpaidCnt">0건</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">작업 현황</div>
+      <div class="sum-val" id="sumCount">0건</div>
+      <div class="sum-sub" id="sumTodoSub">예정 0건</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="search-row">
+      <input type="search" class="search-input" id="searchInput" placeholder="고객명, 연락처, 주소, 작업내용 검색">
+      <button type="button" class="btn-add" id="openAdd">+ 새 작업</button>
+    </div>
+    <div class="chips" id="filterChips">
+      <button type="button" class="chip active" data-filter="all">전체</button>
+      <button type="button" class="chip" data-filter="todo">예정</button>
+      <button type="button" class="chip" data-filter="done">완료</button>
+      <button type="button" class="chip" data-filter="unpaid">미수금</button>
+      <button type="button" class="chip" data-filter="설치">설치</button>
+      <button type="button" class="chip" data-filter="청소">청소</button>
+      <button type="button" class="chip" data-filter="수리/AS">수리/AS</button>
+      <button type="button" class="chip" data-filter="판매">판매</button>
+    </div>
+  </div>
+
+  <div class="list" id="jobList"></div>
+
+  <div class="data-tools">
+    <div class="data-tools-title"><span class="ico">💾</span>데이터 백업 · 복원</div>
+    <div class="data-tools-sub">장부는 이 폰의 브라우저에만 저장됩니다. 폰을 바꾸거나 브라우저 기록을 지우기 전에 백업해 두세요.</div>
+    <div class="data-tools-meta" id="dataMeta"></div>
+    <div class="data-tools-actions">
+      <button type="button" class="primary" id="btnBackup">JSON으로 백업 저장</button>
+      <button type="button" id="btnRestore">백업 파일로 복원</button>
+      <input type="file" id="restoreInput" accept="application/json,.json" hidden>
+    </div>
+    <div class="data-tools-status" id="dataStatus"></div>
+    <div class="data-tools-note">크롬 오른쪽 위 ⋮ 메뉴에서 <b>홈 화면에 추가</b>를 누르면 앱처럼 바탕화면에서 바로 열 수 있습니다.</div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">새 작업 등록</h2>
+      <button type="button" class="btn-close" id="closeModal">✕</button>
+    </div>
+    <form id="jobForm">
+      <input type="hidden" id="fId">
+      <div class="row-2">
+        <div class="field">
+          <label>작업 날짜</label>
+          <input type="date" id="fDate" required>
+        </div>
+        <div class="field">
+          <label>시간 (선택)</label>
+          <input type="time" id="fTime">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>구분</label>
+        <div class="preset-wrap" id="catPills">
+          <button type="button" class="preset sel" data-cat="설치">설치</button>
+          <button type="button" class="preset" data-cat="청소">청소</button>
+          <button type="button" class="preset" data-cat="수리/AS">수리/AS</button>
+          <button type="button" class="preset" data-cat="가스보충">가스보충</button>
+          <button type="button" class="preset" data-cat="판매">판매</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>자주 쓰는 단가 바로 넣기</label>
+        <div class="preset-wrap" id="quickPresets">
+          <button type="button" class="preset" data-cat="설치" data-det="벽걸이 설치" data-amt="180000">벽걸이설치 18만</button>
+          <button type="button" class="preset" data-cat="설치" data-det="스탠드 설치" data-amt="230000">스탠드설치 23만</button>
+          <button type="button" class="preset" data-cat="설치" data-det="투인원 설치" data-amt="390000">투인원설치 39만</button>
+          <button type="button" class="preset" data-cat="청소" data-det="벽걸이 청소" data-amt="60000">벽걸이청소 6만</button>
+          <button type="button" class="preset" data-cat="청소" data-det="스탠드 청소" data-amt="120000">스탠드청소 12만</button>
+          <button type="button" class="preset" data-cat="청소" data-det="천장형 1WAY 청소" data-amt="100000">1WAY청소 10만</button>
+          <button type="button" class="preset" data-cat="가스보충" data-det="냉매 가스보충" data-amt="60000">가스보충 6만</button>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>고객명</label>
+          <input type="text" id="fCustomer" placeholder="예: 홍길동 / 101호" required>
+        </div>
+        <div class="field">
+          <label>연락처</label>
+          <input type="tel" id="fPhone" placeholder="010-0000-0000">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>주소 / 현장</label>
+        <input type="text" id="fAddress" placeholder="예: 동작구 신대방동 00아파트 101-202">
+      </div>
+
+      <div class="field">
+        <label>작업 내용</label>
+        <input type="text" id="fDetail" placeholder="예: 벽걸이 설치 + 배관 2m 추가" required>
+      </div>
+
+      <div class="field">
+        <label>금액 (원)</label>
+        <input type="number" id="fAmount" min="0" step="1000" placeholder="180000" required>
+        <div class="preset-wrap" style="margin-top:6px;margin-bottom:0;" id="amtAdd">
+          <button type="button" class="preset" data-add="10000">+1만</button>
+          <button type="button" class="preset" data-add="20000">+2만</button>
+          <button type="button" class="preset" data-add="50000">+5만</button>
+          <button type="button" class="preset" data-add="100000">+10만</button>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>작업 상태</label>
+          <div class="preset-wrap" id="workPills" style="margin-bottom:0;">
+            <button type="button" class="preset sel" data-val="todo">예정</button>
+            <button type="button" class="preset" data-val="done">완료</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>정산 상태</label>
+          <div class="preset-wrap" id="payPills" style="margin-bottom:0;">
+            <button type="button" class="preset sel" data-val="unpaid">미수금</button>
+            <button type="button" class="preset" data-val="paid">입금완료</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>메모 (모델명, A/S 증상, 특이사항)</label>
+        <textarea id="fMemo" rows="2" placeholder="예: 삼성 무풍 / 진공작업 완료 / 1년 A/S"></textarea>
+      </div>
+
+      <button type="submit" class="btn-save">저장하기</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function() {
+  const PREFIX = 'job_';
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+
+  let currentMonth = `${now.getFullYear()}-${pad(now.getMonth() + 1)}`; // YYYY-MM or 'all'
+  let activeFilter = 'all';
+  let deleteConfirmId = null;
+
+  let formCat = '설치';
+  let formWork = 'todo';
+  let formPay = 'unpaid';
+
+  function loadJobs() {
+    const arr = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(PREFIX)) {
+        try {
+          const item = JSON.parse(localStorage.getItem(k));
+          if (item && item.id) arr.push(item);
+        } catch (e) {}
+      }
+    }
+    arr.sort((a, b) => {
+      const da = `${a.date || ''} ${a.time || ''}`;
+      const db = `${b.date || ''} ${b.time || ''}`;
+      return db.localeCompare(da);
+    });
+    return arr;
+  }
+
+  function saveJob(job) {
+    localStorage.setItem(PREFIX + job.id, JSON.stringify(job));
+  }
+
+  function removeJob(id) {
+    localStorage.removeItem(PREFIX + id);
+  }
+
+  function fmtMoney(n) {
+    return (Number(n) || 0).toLocaleString('ko-KR') + '원';
+  }
+
+  function updateBackupMeta() {
+    const el = document.getElementById('dataMeta');
+    if (!el) return;
+    const n = loadJobs().length;
+    el.textContent = n === 0
+      ? '지금 이 폰에 저장된 작업 기록이 없습니다.'
+      : `지금 이 폰에 저장된 작업 ${n}건`;
+  }
+
+  function setStatus(msg, isError) {
+    const el = document.getElementById('dataStatus');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('error', !!isError);
+  }
+
+  function shiftMonth(delta) {
+    if (currentMonth === 'all') {
+      currentMonth = `${now.getFullYear()}-${pad(now.getMonth() + 1)}`;
+      return;
+    }
+    const [y, m] = currentMonth.split('-').map(Number);
+    const d = new Date(y, m - 1 + delta, 1);
+    currentMonth = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>"']/g, s => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[s]);
+  }
+
+  function render() {
+    updateBackupMeta();
+    const label = document.getElementById('monthLabel');
+    if (currentMonth === 'all') {
+      label.textContent = '전체 기간';
+    } else {
+      const [y, m] = currentMonth.split('-');
+      label.textContent = `${y}.${m}`;
+    }
+
+    const all = loadJobs();
+    const monthJobs = currentMonth === 'all'
+      ? all
+      : all.filter(j => (j.date || '').startsWith(currentMonth));
+
+    let paidAmt = 0, paidCnt = 0, unpaidAmt = 0, unpaidCnt = 0, todoCnt = 0;
+    monthJobs.forEach(j => {
+      const amt = Number(j.amount) || 0;
+      if (j.payStatus === 'paid') { paidAmt += amt; paidCnt++; }
+      else { unpaidAmt += amt; unpaidCnt++; }
+      if (j.workStatus !== 'done') todoCnt++;
+    });
+
+    document.getElementById('sumPaid').textContent = fmtMoney(paidAmt);
+    document.getElementById('sumPaidCnt').textContent = `${paidCnt}건`;
+    document.getElementById('sumUnpaid').textContent = fmtMoney(unpaidAmt);
+    document.getElementById('sumUnpaidCnt').textContent = `${unpaidCnt}건`;
+    document.getElementById('sumCount').textContent = `${monthJobs.length}건`;
+    document.getElementById('sumTodoSub').textContent = `예정 ${todoCnt}건`;
+
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const filtered = monthJobs.filter(j => {
+      if (activeFilter === 'todo' && j.workStatus === 'done') return false;
+      if (activeFilter === 'done' && j.workStatus !== 'done') return false;
+      if (activeFilter === 'unpaid' && j.payStatus === 'paid') return false;
+      if (['설치', '청소', '수리/AS', '판매'].includes(activeFilter) && j.category !== activeFilter) return false;
+      if (q) {
+        const hay = `${j.customer} ${j.phone} ${j.address} ${j.detail} ${j.memo} ${j.category}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const listEl = document.getElementById('jobList');
+    if (filtered.length === 0) {
+      listEl.innerHTML = `
+        <div class="empty">
+          <p>${monthJobs.length === 0 ? '아직 등록된 작업이 없어요.' : '조건에 맞는 작업이 없어요.'}</p>
+          <button type="button" class="btn-add" style="padding:10px 18px;" id="emptyAddBtn">+ 새 작업 기록하기</button>
+        </div>`;
+      const emptyBtn = document.getElementById('emptyAddBtn');
+      if (emptyBtn) emptyBtn.onclick = () => openModal();
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(j => {
+      const isDone = j.workStatus === 'done';
+      const isPaid = j.payStatus === 'paid';
+      const telClean = (j.phone || '').replace(/[^0-9+]/g, '');
+      const delLabel = deleteConfirmId === j.id ? '진짜 삭제' : '삭제';
+      const delCls = deleteConfirmId === j.id ? 'btn-sm danger' : 'btn-sm';
+      return `
+        <div class="job-card" data-id="${esc(j.id)}">
+          <div class="job-top">
+            <div class="job-meta">
+              <span class="job-date">${esc(j.date)}${j.time ? ' ' + esc(j.time) : ''}</span>
+              <span class="cat-tag">${esc(j.category)}</span>
+            </div>
+            <button type="button" class="pill ${isDone ? 'done' : 'todo'}" data-act="toggle-work">${isDone ? '완료' : '예정'}</button>
+          </div>
+          <div class="job-title">
+            <span>${esc(j.customer)}</span>
+            ${telClean ? `<a class="tel-link" href="tel:${esc(telClean)}">📞 ${esc(j.phone)}</a>` : ''}
+          </div>
+          ${j.address ? `<div class="job-addr">📍 ${esc(j.address)}</div>` : ''}
+          <div class="job-detail">
+            <div>${esc(j.detail)}</div>
+            ${j.memo ? `<div class="job-memo">${esc(j.memo)}</div>` : ''}
+          </div>
+          <div class="job-bottom">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="job-amount">${fmtMoney(j.amount)}</span>
+              <button type="button" class="pill ${isPaid ? 'paid' : 'unpaid'}" data-act="toggle-pay">${isPaid ? '입금완료' : '미수금'}</button>
+            </div>
+            <div class="job-actions">
+              <button type="button" class="btn-sm" data-act="edit">수정</button>
+              <button type="button" class="${delCls}" data-act="delete">${delLabel}</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function syncModalPills() {
+    document.querySelectorAll('#catPills .preset').forEach(b => {
+      b.classList.toggle('sel', b.dataset.cat === formCat);
+    });
+    document.querySelectorAll('#workPills .preset').forEach(b => {
+      b.classList.toggle('sel', b.dataset.val === formWork);
+    });
+    document.querySelectorAll('#payPills .preset').forEach(b => {
+      b.classList.toggle('sel', b.dataset.val === formPay);
+    });
+  }
+
+  function openModal(job) {
+    document.getElementById('modalTitle').textContent = job ? '작업 수정' : '새 작업 등록';
+    document.getElementById('fId').value = job ? job.id : '';
+    document.getElementById('fDate').value = job ? job.date : todayStr;
+    document.getElementById('fTime').value = job ? (job.time || '') : '';
+    document.getElementById('fCustomer').value = job ? job.customer : '';
+    document.getElementById('fPhone').value = job ? (job.phone || '') : '';
+    document.getElementById('fAddress').value = job ? (job.address || '') : '';
+    document.getElementById('fDetail').value = job ? job.detail : '';
+    document.getElementById('fAmount').value = job ? job.amount : '';
+    document.getElementById('fMemo').value = job ? (job.memo || '') : '';
+    formCat = job ? job.category : '설치';
+    formWork = job ? job.workStatus : 'todo';
+    formPay = job ? job.payStatus : 'unpaid';
+    syncModalPills();
+    document.getElementById('modalBg').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalBg').classList.remove('open');
+  }
+
+  document.getElementById('prevMonth').onclick = () => { shiftMonth(-1); render(); };
+  document.getElementById('nextMonth').onclick = () => { shiftMonth(1); render(); };
+  document.getElementById('monthLabel').onclick = () => {
+    currentMonth = currentMonth === 'all' ? `${now.getFullYear()}-${pad(now.getMonth() + 1)}` : 'all';
+    render();
+  };
+  document.getElementById('searchInput').oninput = () => render();
+  document.getElementById('openAdd').onclick = () => openModal();
+  document.getElementById('closeModal').onclick = closeModal;
+  document.getElementById('modalBg').onclick = e => {
+    if (e.target.id === 'modalBg') closeModal();
+  };
+
+  document.getElementById('filterChips').onclick = e => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    activeFilter = btn.dataset.filter;
+    document.querySelectorAll('#filterChips .chip').forEach(c => c.classList.toggle('active', c === btn));
+    render();
+  };
+
+  document.getElementById('catPills').onclick = e => {
+    const btn = e.target.closest('.preset');
+    if (!btn) return;
+    formCat = btn.dataset.cat;
+    syncModalPills();
+  };
+  document.getElementById('workPills').onclick = e => {
+    const btn = e.target.closest('.preset');
+    if (!btn) return;
+    formWork = btn.dataset.val;
+    syncModalPills();
+  };
+  document.getElementById('payPills').onclick = e => {
+    const btn = e.target.closest('.preset');
+    if (!btn) return;
+    formPay = btn.dataset.val;
+    syncModalPills();
+  };
+  document.getElementById('quickPresets').onclick = e => {
+    const btn = e.target.closest('.preset');
+    if (!btn) return;
+    formCat = btn.dataset.cat;
+    document.getElementById('fDetail').value = btn.dataset.det;
+    document.getElementById('fAmount').value = btn.dataset.amt;
+    syncModalPills();
+  };
+  document.getElementById('amtAdd').onclick = e => {
+    const btn = e.target.closest('.preset');
+    if (!btn) return;
+    const inp = document.getElementById('fAmount');
+    inp.value = (Number(inp.value) || 0) + Number(btn.dataset.add);
+  };
+
+  document.getElementById('jobForm').onsubmit = e => {
+    e.preventDefault();
+    const id = document.getElementById('fId').value || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+    const job = {
+      id,
+      date: document.getElementById('fDate').value || todayStr,
+      time: document.getElementById('fTime').value || '',
+      category: formCat,
+      customer: document.getElementById('fCustomer').value.trim(),
+      phone: document.getElementById('fPhone').value.trim(),
+      address: document.getElementById('fAddress').value.trim(),
+      detail: document.getElementById('fDetail').value.trim(),
+      amount: Number(document.getElementById('fAmount').value) || 0,
+      workStatus: formWork,
+      payStatus: formPay,
+      memo: document.getElementById('fMemo').value.trim()
+    };
+    saveJob(job);
+    if (currentMonth !== 'all' && !job.date.startsWith(currentMonth)) {
+      currentMonth = job.date.slice(0, 7);
+    }
+    closeModal();
+    render();
+  };
+
+  document.getElementById('jobList').onclick = e => {
+    const actEl = e.target.closest('[data-act]');
+    if (!actEl) return;
+    const card = actEl.closest('.job-card');
+    const id = card.dataset.id;
+    const raw = localStorage.getItem(PREFIX + id);
+    if (!raw) return;
+    const job = JSON.parse(raw);
+    const act = actEl.dataset.act;
+
+    if (act === 'toggle-work') {
+      job.workStatus = job.workStatus === 'done' ? 'todo' : 'done';
+      saveJob(job);
+      deleteConfirmId = null;
+      render();
+    } else if (act === 'toggle-pay') {
+      job.payStatus = job.payStatus === 'paid' ? 'unpaid' : 'paid';
+      saveJob(job);
+      deleteConfirmId = null;
+      render();
+    } else if (act === 'edit') {
+      deleteConfirmId = null;
+      openModal(job);
+    } else if (act === 'delete') {
+      if (deleteConfirmId === id) {
+        removeJob(id);
+        deleteConfirmId = null;
+      } else {
+        deleteConfirmId = id;
+      }
+      render();
+    }
+  };
+
+  /* ── 데이터 백업 / 복원 ── */
+  document.getElementById('btnBackup').onclick = () => {
+    const jobs = loadJobs();
+    if (jobs.length === 0) {
+      setStatus('백업할 작업 기록이 아직 없습니다.', true);
+      return;
+    }
+    const payload = {
+      app: 'coolhouse-ledger',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      count: jobs.length,
+      jobs
+    };
+    try {
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `쿨하우스작업장부-백업-${todayStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      setStatus(`작업 ${jobs.length}건을 JSON 파일로 저장했습니다. 다운로드 폴더에서 확인하세요.`);
+    } catch (e) {
+      setStatus('백업 파일을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.', true);
+    }
+  };
+
+  document.getElementById('btnRestore').onclick = () => {
+    const input = document.getElementById('restoreInput');
+    input.value = '';
+    input.click();
+  };
+
+  document.getElementById('restoreInput').onchange = e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      let jobs = null;
+      try {
+        const data = JSON.parse(String(reader.result));
+        if (Array.isArray(data)) jobs = data;
+        else if (data && Array.isArray(data.jobs)) jobs = data.jobs;
+      } catch (err) {
+        jobs = null;
+      }
+      if (!jobs) {
+        setStatus('백업 파일을 읽을 수 없습니다. 이 장부에서 저장한 JSON 파일인지 확인해 주세요.', true);
+        return;
+      }
+
+      const valid = jobs.filter(j => j && typeof j === 'object' && j.id && j.date);
+      if (valid.length === 0) {
+        setStatus('백업 파일에 복원할 작업 기록이 없습니다.', true);
+        return;
+      }
+
+      const ok = window.confirm(
+        `백업 파일의 작업 ${valid.length}건을 불러옵니다.\n\n` +
+        '기존에 저장된 기록은 지우지 않고, 번호가 같은 기록만 백업 파일 내용으로 바뀝니다.\n\n계속할까요?'
+      );
+      if (!ok) {
+        setStatus('복원을 취소했습니다.');
+        return;
+      }
+
+      let added = 0, updated = 0;
+      valid.forEach(j => {
+        const id = String(j.id);
+        const job = {
+          id,
+          date: String(j.date || ''),
+          time: String(j.time || ''),
+          category: String(j.category || '설치'),
+          customer: String(j.customer || ''),
+          phone: String(j.phone || ''),
+          address: String(j.address || ''),
+          detail: String(j.detail || ''),
+          amount: Number(j.amount) || 0,
+          workStatus: j.workStatus === 'done' ? 'done' : 'todo',
+          payStatus: j.payStatus === 'paid' ? 'paid' : 'unpaid',
+          memo: String(j.memo || '')
+        };
+        if (localStorage.getItem(PREFIX + id)) updated++;
+        else added++;
+        saveJob(job);
+      });
+
+      const latestDate = valid.map(j => String(j.date || '')).sort().pop();
+      if (latestDate && latestDate.length >= 7) currentMonth = latestDate.slice(0, 7);
+
+      render();
+      setStatus(`복원 완료 — 새로 추가 ${added}건, 기존 기록 덮어쓰기 ${updated}건.`);
+    };
+
+    reader.onerror = () => setStatus('백업 파일을 읽지 못했습니다. 다시 시도해 주세요.', true);
+    reader.readAsText(file);
+  };
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
