@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T19:00:00+09:00",
+  "updated": "2026-12-05T16:11:21+09:00",
   "site": {
     "brand": "쿨하우스",
     "brandSub": "에어컨 홈케어",
@@ -456,8 +456,8 @@
   },
   "sale": {
     "eyebrow": "For Sale",
-    "title": "지금 판매 중인<br>창문형 냉난방기",
-    "desc": "당근에 내놓은 매물 한 대입니다. 사진과 사양을 먼저 봐 주시고, 궁금한 점은 전화나 문자로 문의해 주세요.",
+    "title": "지금 판매 중인<br>냉난방기 · 에어컨",
+    "desc": "당근에 내놓은 매물 21대를 올린 글과 사진 그대로 옮겼습니다. 상태와 구성품을 사진으로 먼저 확인하시고, 궁금한 점은 전화나 문자로 문의해 주세요.",
     "items": [
       {
         "id": "awq07vhw",
@@ -494,6 +494,10 @@
           {
             "src": "images/sale-04.webp",
             "alt": "리모컨과 부자재 사진 크게 보기"
+          },
+          {
+            "src": "images/sale/window-7-awq07vhw-05.webp",
+            "alt": "리모컨과 부자재를 다른 각도에서 찍은 사진"
           }
         ],
         "specs": [
@@ -544,6 +548,1361 @@
           }
         ],
         "foot": "본체는 비닐 래핑 상태로 보관 중이며 구성품은 사진과 같습니다. 구매·설치 관련 문의도 함께 받습니다."
+      },
+      {
+        "id": "cuckoo-ca-aw0610w",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 창문형"
+        ],
+        "name": "쿠쿠 인버터 창문형에어컨 1등급 특a급",
+        "model": "CA-AW0610W",
+        "lead": "실사용 한 달, 특a급 제품입니다. 인버터 1등급이라 전기세가 저렴해요.",
+        "price": 400000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "쿠쿠 인스퓨어 창문형 에어컨 <b>CA-AW0610W</b> 판매해요",
+          "<b>거치대 + 리모컨 포함</b>, 사진에 보이는 그대로 구성품 모두 있어요",
+          "깔끔한 디자인으로 어느 공간에나 잘 어울려요",
+          "더운 여름 시원하게 보내고 싶으신 분들께 추천드려요"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/cuckoo-ca-aw0610w-01.webp",
+            "alt": "쿠쿠 인버터 창문형에어컨 1등급 특a급 사진"
+          },
+          {
+            "src": "images/sale/cuckoo-ca-aw0610w-02.webp",
+            "alt": "쿠쿠 인버터 창문형에어컨 1등급 특a급 사진 2"
+          },
+          {
+            "src": "images/sale/cuckoo-ca-aw0610w-03.webp",
+            "alt": "쿠쿠 인버터 창문형에어컨 1등급 특a급 사진 3"
+          },
+          {
+            "src": "images/sale/cuckoo-ca-aw0610w-04.webp",
+            "alt": "쿠쿠 인버터 창문형에어컨 1등급 특a급 사진 4"
+          },
+          {
+            "src": "images/sale/cuckoo-ca-aw0610w-05.webp",
+            "alt": "쿠쿠 인버터 창문형에어컨 1등급 특a급 사진 5"
+          },
+          {
+            "src": "images/sale/cuckoo-ca-aw0610w-06.webp",
+            "alt": "쿠쿠 인버터 창문형에어컨 1등급 특a급 사진 6"
+          },
+          {
+            "src": "images/sale/cuckoo-ca-aw0610w-07.webp",
+            "alt": "쿠쿠 인버터 창문형에어컨 1등급 특a급 사진 7"
+          },
+          {
+            "src": "images/sale/cuckoo-ca-aw0610w-08.webp",
+            "alt": "쿠쿠 인버터 창문형에어컨 1등급 특a급 사진 8"
+          },
+          {
+            "src": "images/sale/cuckoo-ca-aw0610w-09.webp",
+            "alt": "쿠쿠 인버터 창문형에어컨 1등급 특a급 사진 9"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "쿠쿠"
+          },
+          {
+            "k": "모델명",
+            "v": "CA-AW0610W"
+          },
+          {
+            "k": "형태",
+            "v": "창문형"
+          },
+          {
+            "k": "효율",
+            "v": "인버터 1등급"
+          },
+          {
+            "k": "상태",
+            "v": "특a급"
+          },
+          {
+            "k": "구성품",
+            "v": "거치대 · 리모컨 포함",
+            "wide": true
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "lg-16-wall",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 벽걸이"
+        ],
+        "name": "엘지16평 대형벽걸이 냉난방기 a급",
+        "model": "",
+        "lead": "엘지 16평 대형 냉난방기, 2020년 구매·설치 제품입니다.",
+        "price": 700000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "전문기사님이 냉매 회수 후 안전하게 철거, 분해 세척 후 보관 중",
+          "상태 <b>특a급</b>",
+          "새제품 기기값 160만원 — 대형 평수 벽걸이 제품은 중고 매물도 귀합니다",
+          "설치 상담 가능"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/lg-16-wall-01.webp",
+            "alt": "엘지16평 대형벽걸이 냉난방기 a급 사진"
+          },
+          {
+            "src": "images/sale/lg-16-wall-02.webp",
+            "alt": "엘지16평 대형벽걸이 냉난방기 a급 사진 2"
+          },
+          {
+            "src": "images/sale/lg-16-wall-03.webp",
+            "alt": "엘지16평 대형벽걸이 냉난방기 a급 사진 3"
+          },
+          {
+            "src": "images/sale/lg-16-wall-04.webp",
+            "alt": "엘지16평 대형벽걸이 냉난방기 a급 사진 4"
+          },
+          {
+            "src": "images/sale/lg-16-wall-05.webp",
+            "alt": "엘지16평 대형벽걸이 냉난방기 a급 사진 5"
+          },
+          {
+            "src": "images/sale/lg-16-wall-06.webp",
+            "alt": "엘지16평 대형벽걸이 냉난방기 a급 사진 6"
+          },
+          {
+            "src": "images/sale/lg-16-wall-07.webp",
+            "alt": "엘지16평 대형벽걸이 냉난방기 a급 사진 7"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "LG"
+          },
+          {
+            "k": "형태",
+            "v": "벽걸이"
+          },
+          {
+            "k": "평형",
+            "v": "16평"
+          },
+          {
+            "k": "설치",
+            "v": "2020년"
+          },
+          {
+            "k": "상태",
+            "v": "특a급"
+          },
+          {
+            "k": "참고",
+            "v": "새제품 기기값 160만원",
+            "wide": true
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "carrier-16-wall",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 벽걸이"
+        ],
+        "name": "캐리어 16평벽걸이 냉난방기 큰평수",
+        "model": "",
+        "lead": "캐리어 16평 대형 벽걸이 냉·난방기, 2019년 설치 제품입니다.",
+        "price": 600000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "전문기사님이 냉매 회수 작업 진행 후 안전하게 철거, 세척 후 보관 중",
+          "상태 <b>a급</b>",
+          "설치 상담 가능"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/carrier-16-wall-01.webp",
+            "alt": "캐리어 16평벽걸이 냉난방기 큰평수 사진"
+          },
+          {
+            "src": "images/sale/carrier-16-wall-02.webp",
+            "alt": "캐리어 16평벽걸이 냉난방기 큰평수 사진 2"
+          },
+          {
+            "src": "images/sale/carrier-16-wall-03.webp",
+            "alt": "캐리어 16평벽걸이 냉난방기 큰평수 사진 3"
+          },
+          {
+            "src": "images/sale/carrier-16-wall-04.webp",
+            "alt": "캐리어 16평벽걸이 냉난방기 큰평수 사진 4"
+          },
+          {
+            "src": "images/sale/carrier-16-wall-05.webp",
+            "alt": "캐리어 16평벽걸이 냉난방기 큰평수 사진 5"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "캐리어"
+          },
+          {
+            "k": "형태",
+            "v": "벽걸이"
+          },
+          {
+            "k": "평형",
+            "v": "16평"
+          },
+          {
+            "k": "설치",
+            "v": "2019년"
+          },
+          {
+            "k": "상태",
+            "v": "a급"
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "carrier-11-22y",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 벽걸이"
+        ],
+        "name": "캐리어 냉난방기 11평형 22년 구매",
+        "model": "",
+        "lead": "캐리어 냉난방 겸용 11평형, 22년 구매·설치 제품입니다.",
+        "price": 600000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "세척 완료",
+          "전문기사님이 냉매 회수 후 안전하게 철거해서 보관 중입니다"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/carrier-11-22y-01.webp",
+            "alt": "캐리어 냉난방기 11평형 22년 구매 사진"
+          },
+          {
+            "src": "images/sale/carrier-11-22y-02.webp",
+            "alt": "캐리어 냉난방기 11평형 22년 구매 사진 2"
+          },
+          {
+            "src": "images/sale/carrier-11-22y-03.webp",
+            "alt": "캐리어 냉난방기 11평형 22년 구매 사진 3"
+          },
+          {
+            "src": "images/sale/carrier-11-22y-04.webp",
+            "alt": "캐리어 냉난방기 11평형 22년 구매 사진 4"
+          },
+          {
+            "src": "images/sale/carrier-11-22y-05.webp",
+            "alt": "캐리어 냉난방기 11평형 22년 구매 사진 5"
+          },
+          {
+            "src": "images/sale/carrier-11-22y-06.webp",
+            "alt": "캐리어 냉난방기 11평형 22년 구매 사진 6"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "캐리어"
+          },
+          {
+            "k": "형태",
+            "v": "벽걸이"
+          },
+          {
+            "k": "평형",
+            "v": "11평"
+          },
+          {
+            "k": "설치",
+            "v": "2022년"
+          },
+          {
+            "k": "상태",
+            "v": "세척 완료"
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "carrier-11-wall",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 벽걸이"
+        ],
+        "name": "캐리어11평 벽걸이냉난방기",
+        "model": "",
+        "lead": "캐리어 11평 벽걸이 냉·난방기, 2020년 설치 제품입니다.",
+        "price": 550000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "전문가가 안전하게 철거 후 세척 보관 중입니다",
+          "<b>리모컨 · 실외기 포함</b>",
+          "설치 상담 가능"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/carrier-11-wall-01.webp",
+            "alt": "캐리어11평 벽걸이냉난방기 사진"
+          },
+          {
+            "src": "images/sale/carrier-11-wall-02.webp",
+            "alt": "캐리어11평 벽걸이냉난방기 사진 2"
+          },
+          {
+            "src": "images/sale/carrier-11-wall-03.webp",
+            "alt": "캐리어11평 벽걸이냉난방기 사진 3"
+          },
+          {
+            "src": "images/sale/carrier-11-wall-04.webp",
+            "alt": "캐리어11평 벽걸이냉난방기 사진 4"
+          },
+          {
+            "src": "images/sale/carrier-11-wall-05.webp",
+            "alt": "캐리어11평 벽걸이냉난방기 사진 5"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "캐리어"
+          },
+          {
+            "k": "형태",
+            "v": "벽걸이"
+          },
+          {
+            "k": "평형",
+            "v": "11평"
+          },
+          {
+            "k": "설치",
+            "v": "2020년"
+          },
+          {
+            "k": "구성품",
+            "v": "실외기 · 리모컨 포함",
+            "wide": true
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "carrier-csv-q095ui",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 벽걸이"
+        ],
+        "name": "캐리어 CSV-Q095UI 벽걸이 냉난방 에어컨",
+        "model": "CSV-Q095UI",
+        "lead": "캐리어 9평 벽걸이 냉·난방기 CSV-Q095UI입니다. 냉방과 난방 기능이 모두 가능한 제품입니다.",
+        "price": 450000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "전문업체 기사님이 냉매 회수 후 안전하게 철거, 세척 보관 중입니다",
+          "2019년 설치 제품",
+          "<b>실외기 · 리모컨 포함</b>",
+          "설치 상담 가능"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/carrier-csv-q095ui-01.webp",
+            "alt": "캐리어 CSV-Q095UI 벽걸이 냉난방 에어컨 사진"
+          },
+          {
+            "src": "images/sale/carrier-csv-q095ui-02.webp",
+            "alt": "캐리어 CSV-Q095UI 벽걸이 냉난방 에어컨 사진 2"
+          },
+          {
+            "src": "images/sale/carrier-csv-q095ui-03.webp",
+            "alt": "캐리어 CSV-Q095UI 벽걸이 냉난방 에어컨 사진 3"
+          },
+          {
+            "src": "images/sale/carrier-csv-q095ui-04.webp",
+            "alt": "캐리어 CSV-Q095UI 벽걸이 냉난방 에어컨 사진 4"
+          },
+          {
+            "src": "images/sale/carrier-csv-q095ui-05.webp",
+            "alt": "캐리어 CSV-Q095UI 벽걸이 냉난방 에어컨 사진 5"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "캐리어"
+          },
+          {
+            "k": "모델명",
+            "v": "CSV-Q095UI"
+          },
+          {
+            "k": "형태",
+            "v": "벽걸이"
+          },
+          {
+            "k": "평형",
+            "v": "9평"
+          },
+          {
+            "k": "설치",
+            "v": "2019년"
+          },
+          {
+            "k": "구성품",
+            "v": "실외기 · 리모컨 포함",
+            "wide": true
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "samsung-7-wall",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 벽걸이"
+        ],
+        "name": "삼성 무풍인버터 벽걸이에어컨 7평 고급형",
+        "model": "",
+        "lead": "삼성 디지털 인버터 벽걸이 에어컨 고급형, 공기청정 기능이 내장된 제품입니다.",
+        "price": 350000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "2018년 5월 제조, 2019년 설치 · 2024년까지 사용 후 해체 보관",
+          "냉매 회수 후 철거, 세척 완료",
+          "<b>PM2.5 필터</b>가 장착되어 있어 쾌적한 환경을 만들어줘요",
+          "깨끗한 공기를 마시고 싶으신 분들께 추천드려요"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/samsung-7-wall-01.webp",
+            "alt": "삼성 무풍인버터 벽걸이에어컨 7평 고급형 사진"
+          },
+          {
+            "src": "images/sale/samsung-7-wall-02.webp",
+            "alt": "삼성 무풍인버터 벽걸이에어컨 7평 고급형 사진 2"
+          },
+          {
+            "src": "images/sale/samsung-7-wall-03.webp",
+            "alt": "삼성 무풍인버터 벽걸이에어컨 7평 고급형 사진 3"
+          },
+          {
+            "src": "images/sale/samsung-7-wall-04.webp",
+            "alt": "삼성 무풍인버터 벽걸이에어컨 7평 고급형 사진 4"
+          },
+          {
+            "src": "images/sale/samsung-7-wall-05.webp",
+            "alt": "삼성 무풍인버터 벽걸이에어컨 7평 고급형 사진 5"
+          },
+          {
+            "src": "images/sale/samsung-7-wall-06.webp",
+            "alt": "삼성 무풍인버터 벽걸이에어컨 7평 고급형 사진 6"
+          },
+          {
+            "src": "images/sale/samsung-7-wall-07.webp",
+            "alt": "삼성 무풍인버터 벽걸이에어컨 7평 고급형 사진 7"
+          },
+          {
+            "src": "images/sale/samsung-7-wall-08.webp",
+            "alt": "삼성 무풍인버터 벽걸이에어컨 7평 고급형 사진 8"
+          },
+          {
+            "src": "images/sale/samsung-7-wall-09.webp",
+            "alt": "삼성 무풍인버터 벽걸이에어컨 7평 고급형 사진 9"
+          },
+          {
+            "src": "images/sale/samsung-7-wall-10.webp",
+            "alt": "삼성 무풍인버터 벽걸이에어컨 7평 고급형 사진 10"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "삼성"
+          },
+          {
+            "k": "형태",
+            "v": "벽걸이"
+          },
+          {
+            "k": "평형",
+            "v": "7평"
+          },
+          {
+            "k": "제조",
+            "v": "2018.05"
+          },
+          {
+            "k": "설치",
+            "v": "2019년"
+          },
+          {
+            "k": "사용",
+            "v": "2024년까지"
+          },
+          {
+            "k": "기능",
+            "v": "공기청정 · PM2.5 필터",
+            "wide": true
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "haimeide-11-wall",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 벽걸이"
+        ],
+        "name": "하이메이드 벽걸이 에어컨 HDA-C11IWF",
+        "model": "HDA-C11IWF",
+        "lead": "하이메이드 벽걸이 에어컨 실외기 세트입니다.",
+        "price": 350000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "모델명 <b>HDA-C11IWF</b> · 2019년 5월 제조",
+          "20년 설치 제품",
+          "11평 인버터 · 냉방 능력 4,400W",
+          "더운 여름 시원하게 보내고 싶으신 분들께 추천드려요"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/haimeide-11-wall-01.webp",
+            "alt": "하이메이드 벽걸이 에어컨 HDA-C11IWF 사진"
+          },
+          {
+            "src": "images/sale/haimeide-11-wall-02.webp",
+            "alt": "하이메이드 벽걸이 에어컨 HDA-C11IWF 사진 2"
+          },
+          {
+            "src": "images/sale/haimeide-11-wall-03.webp",
+            "alt": "하이메이드 벽걸이 에어컨 HDA-C11IWF 사진 3"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "하이메이드"
+          },
+          {
+            "k": "모델명",
+            "v": "HDA-C11IWF"
+          },
+          {
+            "k": "형태",
+            "v": "벽걸이"
+          },
+          {
+            "k": "평형",
+            "v": "11평"
+          },
+          {
+            "k": "제조",
+            "v": "2019.05"
+          },
+          {
+            "k": "설치",
+            "v": "2020년"
+          },
+          {
+            "k": "냉방능력",
+            "v": "4,400W"
+          },
+          {
+            "k": "구성품",
+            "v": "본체 · 실외기 세트",
+            "wide": true
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "lg-snq062",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 벽걸이"
+        ],
+        "name": "LG 휘센 스마트 인버터 에어컨",
+        "model": "SNQ062BM1W",
+        "lead": "LG 휘센 스마트 인버터 에어컨, 상태 a급입니다.",
+        "price": 300000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "모델 번호 <b>SNQ062BM1W</b>",
+          "에너지 소비효율 4등급",
+          "제조년월 17년 11월 · 2018년 구매·설치",
+          "전문가가 냉매 회수 후 안전하게 철거, 세척해 놓은 상태"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/lg-snq062-01.webp",
+            "alt": "LG 휘센 스마트 인버터 에어컨 사진"
+          },
+          {
+            "src": "images/sale/lg-snq062-02.webp",
+            "alt": "LG 휘센 스마트 인버터 에어컨 사진 2"
+          },
+          {
+            "src": "images/sale/lg-snq062-03.webp",
+            "alt": "LG 휘센 스마트 인버터 에어컨 사진 3"
+          },
+          {
+            "src": "images/sale/lg-snq062-04.webp",
+            "alt": "LG 휘센 스마트 인버터 에어컨 사진 4"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "LG 휘센"
+          },
+          {
+            "k": "모델명",
+            "v": "SNQ062BM1W"
+          },
+          {
+            "k": "효율",
+            "v": "4등급"
+          },
+          {
+            "k": "제조",
+            "v": "2017.11"
+          },
+          {
+            "k": "설치",
+            "v": "2018년"
+          },
+          {
+            "k": "상태",
+            "v": "a급"
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "winiar-6-wall",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 벽걸이"
+        ],
+        "name": "위니아 벽걸이 정속형에어컨 6평 a급 2020년형",
+        "model": "",
+        "lead": "깔끔한 화이트 색상의 위니아 정속형 벽걸이 에어컨입니다.",
+        "price": 230000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "세척 완료 · 6평형 <b>a급</b> 제품",
+          "2020년 구매·설치 제품",
+          "냉매 회수해서 안전하게 철거, 보관 중입니다",
+          "시원한 여름을 보내고 싶으신 분들께 추천드려요"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/winiar-6-wall-01.webp",
+            "alt": "위니아 벽걸이 정속형에어컨 6평 a급 2020년형 사진"
+          },
+          {
+            "src": "images/sale/winiar-6-wall-02.webp",
+            "alt": "위니아 벽걸이 정속형에어컨 6평 a급 2020년형 사진 2"
+          },
+          {
+            "src": "images/sale/winiar-6-wall-03.webp",
+            "alt": "위니아 벽걸이 정속형에어컨 6평 a급 2020년형 사진 3"
+          },
+          {
+            "src": "images/sale/winiar-6-wall-04.webp",
+            "alt": "위니아 벽걸이 정속형에어컨 6평 a급 2020년형 사진 4"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "위니아"
+          },
+          {
+            "k": "형태",
+            "v": "벽걸이"
+          },
+          {
+            "k": "평형",
+            "v": "6평"
+          },
+          {
+            "k": "방식",
+            "v": "정속형"
+          },
+          {
+            "k": "설치",
+            "v": "2020년"
+          },
+          {
+            "k": "상태",
+            "v": "a급"
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "lg-22-stand",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 스탠드"
+        ],
+        "name": "22평 엘지스텐드에어컨 전기공사 필요없는 22평 스텐드에어컨",
+        "model": "FQ22P7DPAN",
+        "lead": "따로 전기공사 필요 없는 22평 엘지 스탠드 에어컨, LG 휘센 듀얼 인버터 FQ22P7DPAN입니다.",
+        "price": 750000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "15만원 추가하시면 벽걸이 6평도 같이 드려요 (<b>총 22평 + 6평</b>)",
+          "냉방 면적 66.9㎡, 소비전력 1.8~8.2kW",
+          "깔끔한 디자인으로 어떤 공간에도 잘 어울려요",
+          "시원한 여름을 보내고 싶으신 분들께 추천드려요"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/lg-22-stand-01.webp",
+            "alt": "22평 엘지스텐드에어컨 전기공사 필요없는 22평 스텐드에어컨 사진"
+          },
+          {
+            "src": "images/sale/lg-22-stand-02.webp",
+            "alt": "22평 엘지스텐드에어컨 전기공사 필요없는 22평 스텐드에어컨 사진 2"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "LG 휘센"
+          },
+          {
+            "k": "모델명",
+            "v": "FQ22P7DPAN"
+          },
+          {
+            "k": "형태",
+            "v": "스탠드"
+          },
+          {
+            "k": "평형",
+            "v": "22평"
+          },
+          {
+            "k": "냉방면적",
+            "v": "66.9㎡"
+          },
+          {
+            "k": "소비전력",
+            "v": "1.8~8.2kW"
+          },
+          {
+            "k": "옵션",
+            "v": "벽걸이 6평 추가 시 15만원",
+            "wide": true
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "samsung-gallery-17",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 스탠드"
+        ],
+        "name": "삼성 무풍 갤러리 스턴드에어컨 17평",
+        "model": "",
+        "lead": "삼성 무풍 갤러리, 2020년 구매한 17평 무풍 최상위 제품입니다.",
+        "price": 750000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "신품 400만원대에 구매 → <b>75만원</b>에 판매합니다",
+          "벽걸이 추가 시 15만원",
+          "스탠드 + 실외기 + 리모컨 포함",
+          "에너지 효율 4등급 제품입니다",
+          "시원한 바람을 선사하는 무풍 에어컨으로 쾌적한 여름을 보내세요"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/samsung-gallery-17-01.webp",
+            "alt": "삼성 무풍 갤러리 스턴드에어컨 17평 사진"
+          },
+          {
+            "src": "images/sale/samsung-gallery-17-02.webp",
+            "alt": "삼성 무풍 갤러리 스턴드에어컨 17평 사진 2"
+          },
+          {
+            "src": "images/sale/samsung-gallery-17-03.webp",
+            "alt": "삼성 무풍 갤러리 스턴드에어컨 17평 사진 3"
+          },
+          {
+            "src": "images/sale/samsung-gallery-17-04.webp",
+            "alt": "삼성 무풍 갤러리 스턴드에어컨 17평 사진 4"
+          },
+          {
+            "src": "images/sale/samsung-gallery-17-05.webp",
+            "alt": "삼성 무풍 갤러리 스턴드에어컨 17평 사진 5"
+          },
+          {
+            "src": "images/sale/samsung-gallery-17-06.webp",
+            "alt": "삼성 무풍 갤러리 스턴드에어컨 17평 사진 6"
+          },
+          {
+            "src": "images/sale/samsung-gallery-17-07.webp",
+            "alt": "삼성 무풍 갤러리 스턴드에어컨 17평 사진 7"
+          },
+          {
+            "src": "images/sale/samsung-gallery-17-08.webp",
+            "alt": "삼성 무풍 갤러리 스턴드에어컨 17평 사진 8"
+          },
+          {
+            "src": "images/sale/samsung-gallery-17-09.webp",
+            "alt": "삼성 무풍 갤러리 스턴드에어컨 17평 사진 9"
+          },
+          {
+            "src": "images/sale/samsung-gallery-17-10.webp",
+            "alt": "삼성 무풍 갤러리 스턴드에어컨 17평 사진 10"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "삼성"
+          },
+          {
+            "k": "형태",
+            "v": "스탠드"
+          },
+          {
+            "k": "평형",
+            "v": "17평"
+          },
+          {
+            "k": "구매",
+            "v": "2020년"
+          },
+          {
+            "k": "효율",
+            "v": "4등급"
+          },
+          {
+            "k": "구성품",
+            "v": "스탠드 · 실외기 · 리모컨",
+            "wide": true
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "carrier-16-stand",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 스탠드"
+        ],
+        "name": "캐리어 스텐드냉난방기 16평형",
+        "model": "",
+        "lead": "캐리어 스탠드 냉난방기 16평형, 사무실에서 사용하던 제품이라 상태 좋습니다.",
+        "price": 700000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "2018년 설치 제품",
+          "전문업체 기사님이 냉매 회수, 안전하게 철거 후 분해 세척 마치고 안전하게 보관 중입니다",
+          "설치 상담 가능"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/carrier-16-stand-01.webp",
+            "alt": "캐리어 스텐드냉난방기 16평형 사진"
+          },
+          {
+            "src": "images/sale/carrier-16-stand-02.webp",
+            "alt": "캐리어 스텐드냉난방기 16평형 사진 2"
+          },
+          {
+            "src": "images/sale/carrier-16-stand-03.webp",
+            "alt": "캐리어 스텐드냉난방기 16평형 사진 3"
+          },
+          {
+            "src": "images/sale/carrier-16-stand-04.webp",
+            "alt": "캐리어 스텐드냉난방기 16평형 사진 4"
+          },
+          {
+            "src": "images/sale/carrier-16-stand-05.webp",
+            "alt": "캐리어 스텐드냉난방기 16평형 사진 5"
+          },
+          {
+            "src": "images/sale/carrier-16-stand-06.webp",
+            "alt": "캐리어 스텐드냉난방기 16평형 사진 6"
+          },
+          {
+            "src": "images/sale/carrier-16-stand-07.webp",
+            "alt": "캐리어 스텐드냉난방기 16평형 사진 7"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "캐리어"
+          },
+          {
+            "k": "형태",
+            "v": "스탠드"
+          },
+          {
+            "k": "평형",
+            "v": "16평"
+          },
+          {
+            "k": "설치",
+            "v": "2018년"
+          },
+          {
+            "k": "사용",
+            "v": "사무실 사용 제품"
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "carrier-23-stand",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 스탠드"
+        ],
+        "name": "캐리어 23평 정속형 스텐드 냉방전용에어컨",
+        "model": "",
+        "lead": "시원한 여름을 책임질 캐리어 23평 정속형 에어컨입니다.",
+        "price": 400000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [],
+        "photos": [
+          {
+            "src": "images/sale/carrier-23-stand-01.webp",
+            "alt": "캐리어 23평 정속형 스텐드 냉방전용에어컨 사진"
+          },
+          {
+            "src": "images/sale/carrier-23-stand-02.webp",
+            "alt": "캐리어 23평 정속형 스텐드 냉방전용에어컨 사진 2"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "캐리어"
+          },
+          {
+            "k": "형태",
+            "v": "스탠드"
+          },
+          {
+            "k": "평형",
+            "v": "23평"
+          },
+          {
+            "k": "방식",
+            "v": "정속형"
+          },
+          {
+            "k": "기능",
+            "v": "냉방전용"
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "winiar-12-stand",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 스탠드"
+        ],
+        "name": "위니아 스탠드 에어컨 정속형 12평",
+        "model": "",
+        "lead": "위니아 스탠드형 에어컨, 정속형입니다.",
+        "price": 250000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "년식은 오래됐지만 내·외관 성능은 <b>a급</b>입니다",
+          "벽걸이 에어컨 가격에 스탠드 구매해보세요",
+          "12평형이지만 예전 모델이라 요즘 16평형처럼 비슷한 성능을 보입니다"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/winiar-12-stand-01.webp",
+            "alt": "위니아 스탠드 에어컨 정속형 12평 사진"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "위니아"
+          },
+          {
+            "k": "형태",
+            "v": "스탠드"
+          },
+          {
+            "k": "평형",
+            "v": "12평"
+          },
+          {
+            "k": "방식",
+            "v": "정속형"
+          },
+          {
+            "k": "상태",
+            "v": "a급"
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "hauzen-hp-l157av",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 스탠드"
+        ],
+        "name": "하우젠 스탠드 에어컨 HP-L157AV",
+        "model": "HP-L157AV",
+        "lead": "삼성 하우젠 스탠드 에어컨입니다. 모델명 HP-L157AV, 냉방 능력 6000/3600W입니다.",
+        "price": 200000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "동급 대비 요즘 에어컨보다 성능은 월등합니다",
+          "부담 없이 에어컨 설치하실 분들께 강추합니다",
+          "년식에 비해 깔끔한 컨디션"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/hauzen-hp-l157av-01.webp",
+            "alt": "하우젠 스탠드 에어컨 HP-L157AV 사진"
+          },
+          {
+            "src": "images/sale/hauzen-hp-l157av-02.webp",
+            "alt": "하우젠 스탠드 에어컨 HP-L157AV 사진 2"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "삼성 하우젠"
+          },
+          {
+            "k": "모델명",
+            "v": "HP-L157AV"
+          },
+          {
+            "k": "형태",
+            "v": "스탠드"
+          },
+          {
+            "k": "냉방능력",
+            "v": "6000 / 3600W"
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "lg-objet-17-6",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 투인원"
+        ],
+        "name": "LG 휘센 오브젯 고급형 투인원에어컨",
+        "model": "",
+        "lead": "LG 휘센 에어컨 17평 + 6평, 2022년 구매·설치 제품입니다.",
+        "price": 1100000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "에너지 소비효율 3등급으로 전기료 부담을 덜어드려요",
+          "사진에서 보이는 것처럼 깔끔한 상태를 유지하고 있습니다",
+          "시원한 여름을 보내고 싶으신 분들께 좋은 선택이 될 거예요"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/lg-objet-17-6-01.webp",
+            "alt": "LG 휘센 오브젯 고급형 투인원에어컨 사진"
+          },
+          {
+            "src": "images/sale/lg-objet-17-6-02.webp",
+            "alt": "LG 휘센 오브젯 고급형 투인원에어컨 사진 2"
+          },
+          {
+            "src": "images/sale/lg-objet-17-6-03.webp",
+            "alt": "LG 휘센 오브젯 고급형 투인원에어컨 사진 3"
+          },
+          {
+            "src": "images/sale/lg-objet-17-6-04.webp",
+            "alt": "LG 휘센 오브젯 고급형 투인원에어컨 사진 4"
+          },
+          {
+            "src": "images/sale/lg-objet-17-6-05.webp",
+            "alt": "LG 휘센 오브젯 고급형 투인원에어컨 사진 5"
+          },
+          {
+            "src": "images/sale/lg-objet-17-6-06.webp",
+            "alt": "LG 휘센 오브젯 고급형 투인원에어컨 사진 6"
+          },
+          {
+            "src": "images/sale/lg-objet-17-6-07.webp",
+            "alt": "LG 휘센 오브젯 고급형 투인원에어컨 사진 7"
+          },
+          {
+            "src": "images/sale/lg-objet-17-6-08.webp",
+            "alt": "LG 휘센 오브젯 고급형 투인원에어컨 사진 8"
+          },
+          {
+            "src": "images/sale/lg-objet-17-6-09.webp",
+            "alt": "LG 휘센 오브젯 고급형 투인원에어컨 사진 9"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "LG 휘센"
+          },
+          {
+            "k": "형태",
+            "v": "투인원"
+          },
+          {
+            "k": "구성",
+            "v": "스탠드 17평 + 벽걸이 6평"
+          },
+          {
+            "k": "설치",
+            "v": "2022년"
+          },
+          {
+            "k": "효율",
+            "v": "3등급"
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "samsung-af17r",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 투인원"
+        ],
+        "name": "삼성 무풍 클래식투인원에어컨 21년형",
+        "model": "AF17R7970WFN",
+        "lead": "삼성 무풍 클래식 투인원 에어컨 AF17R7970WFN, 21년 구매 제품입니다.",
+        "price": 900000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "스탠드 17평형 + 벽걸이 6평으로 넓은 공간도 시원하게 사용 가능해요",
+          "무풍 모드로 쾌적하고 조용하게 여름을 보낼 수 있어요",
+          "상태는 사진에서 보시는 것처럼 <b>a급</b>이고, 전문가가 냉매 회수 후 안전하게 철거 보관 중입니다",
+          "설치 상담 가능",
+          "깔끔한 디자인으로 어떤 인테리어에도 잘 어울려요"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/samsung-af17r-01.webp",
+            "alt": "삼성 무풍 클래식투인원에어컨 21년형 사진"
+          },
+          {
+            "src": "images/sale/samsung-af17r-02.webp",
+            "alt": "삼성 무풍 클래식투인원에어컨 21년형 사진 2"
+          },
+          {
+            "src": "images/sale/samsung-af17r-03.webp",
+            "alt": "삼성 무풍 클래식투인원에어컨 21년형 사진 3"
+          },
+          {
+            "src": "images/sale/samsung-af17r-04.webp",
+            "alt": "삼성 무풍 클래식투인원에어컨 21년형 사진 4"
+          },
+          {
+            "src": "images/sale/samsung-af17r-05.webp",
+            "alt": "삼성 무풍 클래식투인원에어컨 21년형 사진 5"
+          },
+          {
+            "src": "images/sale/samsung-af17r-06.webp",
+            "alt": "삼성 무풍 클래식투인원에어컨 21년형 사진 6"
+          },
+          {
+            "src": "images/sale/samsung-af17r-07.webp",
+            "alt": "삼성 무풍 클래식투인원에어컨 21년형 사진 7"
+          },
+          {
+            "src": "images/sale/samsung-af17r-08.webp",
+            "alt": "삼성 무풍 클래식투인원에어컨 21년형 사진 8"
+          },
+          {
+            "src": "images/sale/samsung-af17r-09.webp",
+            "alt": "삼성 무풍 클래식투인원에어컨 21년형 사진 9"
+          },
+          {
+            "src": "images/sale/samsung-af17r-10.webp",
+            "alt": "삼성 무풍 클래식투인원에어컨 21년형 사진 10"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "삼성"
+          },
+          {
+            "k": "모델명",
+            "v": "AF17R7970WFN"
+          },
+          {
+            "k": "형태",
+            "v": "투인원"
+          },
+          {
+            "k": "구성",
+            "v": "스탠드 17평 + 벽걸이 6평"
+          },
+          {
+            "k": "구매",
+            "v": "2021년"
+          },
+          {
+            "k": "상태",
+            "v": "a급"
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "samsung-gallery-mupung",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 갤러리"
+        ],
+        "name": "삼성 갤러리 무풍 에어컨",
+        "model": "",
+        "lead": "삼성 갤러리 무풍 최상급형 에어컨입니다. 사용횟수 10회 미만 초S급.",
+        "price": 890000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [
+          "구매 가격 350만원",
+          "2020년 구매, 24년까지 사용",
+          "투인원으로 설치 가능 (20만원 추가 시 벽걸이 추가 구매 가능)"
+        ],
+        "photos": [
+          {
+            "src": "images/sale/samsung-gallery-mupung-01.webp",
+            "alt": "삼성 갤러리 무풍 에어컨 사진"
+          },
+          {
+            "src": "images/sale/samsung-gallery-mupung-02.webp",
+            "alt": "삼성 갤러리 무풍 에어컨 사진 2"
+          },
+          {
+            "src": "images/sale/samsung-gallery-mupung-03.webp",
+            "alt": "삼성 갤러리 무풍 에어컨 사진 3"
+          }
+        ],
+        "specs": [
+          {
+            "k": "브랜드",
+            "v": "삼성"
+          },
+          {
+            "k": "제품",
+            "v": "갤러리 무풍 최상급형"
+          },
+          {
+            "k": "구매",
+            "v": "2020년"
+          },
+          {
+            "k": "상태",
+            "v": "초S급"
+          },
+          {
+            "k": "사용",
+            "v": "10회 미만"
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다. 설치 상담도 함께 드립니다."
+      },
+      {
+        "id": "outdoor-unit-part",
+        "visible": true,
+        "status": "판매 중",
+        "tags": [
+          "중고 · 실외기"
+        ],
+        "name": "오래된 정속형실외기 부품용/교체용",
+        "model": "",
+        "lead": "다양한 브랜드의 중고 정속형 에어컨 실외기입니다. 교체용/부품용으로 쓰세요.",
+        "price": 150000,
+        "negotiable": false,
+        "priceNote": "",
+        "points": [],
+        "photos": [
+          {
+            "src": "images/sale/outdoor-unit-part-01.webp",
+            "alt": "오래된 정속형실외기 부품용/교체용 사진"
+          },
+          {
+            "src": "images/sale/outdoor-unit-part-02.webp",
+            "alt": "오래된 정속형실외기 부품용/교체용 사진 2"
+          }
+        ],
+        "specs": [
+          {
+            "k": "구분",
+            "v": "정속형 실외기"
+          },
+          {
+            "k": "용도",
+            "v": "교체용 · 부품용"
+          }
+        ],
+        "foot": "당근에 올린 글과 사진 그대로입니다."
       }
     ]
   }
