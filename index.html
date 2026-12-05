@@ -3460,6 +3460,10 @@
       if (e.target.closest('[data-lock-close]')) { lockClose(); return; }
       if (e.target.closest('[data-lock-eye]')) { var i = $('#admLockPw'); setEye(!(i && i.type === 'text')); return; }
     });
+    /* 눈 아이콘을 눌러도 입력칸의 초점을 잃지 않게 해서, 이어서 Enter 로 바로 열 수 있게 */
+    lockEl.addEventListener('mousedown', function (e) {
+      if (e.target.closest && e.target.closest('[data-lock-eye]')) e.preventDefault();
+    });
     var pw = $('#admLockPw');
     if (pw) pw.addEventListener('input', function () { var err = $('#admLockErr'); if (err) err.hidden = true; });
     document.addEventListener('keydown', function (e) {
