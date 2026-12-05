@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-05T16:11:21+09:00",
+  "updated": "2026-12-05T16:15:42+09:00",
   "site": {
     "brand": "쿨하우스",
     "brandSub": "에어컨 홈케어",
@@ -498,6 +498,14 @@
           {
             "src": "images/sale/window-7-awq07vhw-05.webp",
             "alt": "리모컨과 부자재를 다른 각도에서 찍은 사진"
+          },
+          {
+            "src": "images/sale/window-7-awq07vhw-05.webp",
+            "alt": "리모컨과 부자재를 다른 각도에서 찍은 사진"
+          },
+          {
+            "src": "images/sale/window-7-awq07vhw-05.webp",
+            "alt": "리모컨과 부자재를 다른 각도에서 찍은 사진"
           }
         ],
         "specs": [
@@ -917,7 +925,7 @@
           "중고 · 벽걸이"
         ],
         "name": "캐리어 CSV-Q095UI 벽걸이 냉난방 에어컨",
-        "model": "CSV-Q095UI",
+        "model": "",
         "lead": "캐리어 9평 벽걸이 냉·난방기 CSV-Q095UI입니다. 냉방과 난방 기능이 모두 가능한 제품입니다.",
         "price": 450000,
         "negotiable": false,
@@ -1081,7 +1089,7 @@
           "중고 · 벽걸이"
         ],
         "name": "하이메이드 벽걸이 에어컨 HDA-C11IWF",
-        "model": "HDA-C11IWF",
+        "model": "",
         "lead": "하이메이드 벽걸이 에어컨 실외기 세트입니다.",
         "price": 350000,
         "negotiable": false,
@@ -1602,7 +1610,7 @@
           "중고 · 스탠드"
         ],
         "name": "하우젠 스탠드 에어컨 HP-L157AV",
-        "model": "HP-L157AV",
+        "model": "",
         "lead": "삼성 하우젠 스탠드 에어컨입니다. 모델명 HP-L157AV, 냉방 능력 6000/3600W입니다.",
         "price": 200000,
         "negotiable": false,
