@@ -157,6 +157,15 @@
   .header__call .icon{width:16px;height:16px;stroke-width:2.2}
   .header__toggle{display:none;width:42px;height:42px;border-radius:11px;place-items:center;border:1px solid var(--line)}
   .header__toggle .icon{width:20px;height:20px}
+  /* 사장님 관리자 — 상단에서 바로 여는 버튼 */
+  .header__admin{
+    display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border-radius:11px;
+    font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
+    color:var(--navy-800);background:var(--sky-50);border:1px solid var(--line-strong);
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .header__admin:hover{background:var(--sky-100);border-color:var(--sky-400);color:var(--sky-700)}
+  .header__admin .icon{width:16px;height:16px;stroke-width:2.2}
 
   /* ---------- Hero ---------- */
   .hero{
@@ -579,6 +588,20 @@
   }
   .sale__tag--live{background:#E9FBF1;border-color:#B6EFCF;color:#067647}
   .sale__tag--live .dot{width:7px;height:7px;border-radius:50%;background:#12B76A;box-shadow:0 0 0 3px rgba(18,183,106,.18)}
+  .sale__tag--reserved{background:#FFF7E6;border-color:#F8DFA8;color:#B54708}
+  .sale__tag--reserved .dot{width:7px;height:7px;border-radius:50%;background:#F79009;box-shadow:0 0 0 3px rgba(247,144,9,.2)}
+  .sale__tag--sold{background:#F2F4F7;border-color:#D0D5DD;color:#475467}
+  .sale__tag--sold .dot{width:7px;height:7px;border-radius:50%;background:#98A2B3;box-shadow:0 0 0 3px rgba(152,162,179,.2)}
+  .sale--sold{position:relative}
+  .sale--sold .sale-gallery img{filter:grayscale(.5);opacity:.9}
+  .sale--sold .sale__name,.sale--sold .sale__price b{color:#667085}
+  .sale-sold-stamp{
+    position:absolute;left:14px;top:14px;z-index:2;
+    display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;
+    background:rgba(71,84,103,.94);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+    box-shadow:0 8px 18px -10px rgba(16,24,40,.7);
+  }
+  .sale--reserved .sale__price b{color:#B54708}
   .sale__name{
     margin-top:14px;font-size:clamp(20px,2.3vw,26px);font-weight:800;line-height:1.35;
     letter-spacing:-.035em;color:var(--navy-800);
@@ -910,6 +933,10 @@
     .nav{display:none}
     .header__phone{display:none}
     .header__toggle{display:grid}
+    .header__cta{gap:8px}
+    .header__admin{width:42px;height:42px;padding:0;justify-content:center}
+    .header__admin .icon{width:19px;height:19px}
+    .header__admin-label{display:none}
     .section{padding:72px 0}
     .hero{padding-bottom:78px}
   }  /* tablet: score card as a wide horizontal panel */
@@ -1023,6 +1050,13 @@
   }
   .drawer a:active,.drawer a:hover{background:var(--sky-50);color:var(--navy-800)}
   .drawer .btn{margin-top:14px}
+  .drawer a.drawer__admin{
+    display:flex;align-items:center;gap:9px;padding:12px 14px;border-radius:11px;margin-bottom:10px;
+    background:var(--navy-800);color:#fff;font-size:14.5px;font-weight:800;letter-spacing:-.02em;
+  }
+  .drawer a.drawer__admin:hover,.drawer a.drawer__admin:active{background:var(--navy-700);color:#fff}
+  .drawer a.drawer__admin .icon{width:17px;height:17px;color:var(--sky-400)}
+  .drawer a.drawer__admin small{margin-left:auto;font-size:11.5px;font-weight:600;color:#9FB8D0;letter-spacing:0}
   @media (min-width:901px){.drawer{display:none !important}}
 
   /* =========================================================
@@ -1066,6 +1100,7 @@
   }
   .adm__tab[aria-selected="true"]{background:var(--navy-800);border-color:var(--navy-800);color:#fff}
   .adm__body{flex:1;overflow-y:auto;padding:14px 12px calc(150px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+  .adm__pane{max-width:860px;margin:0 auto}
   .adm__pane[hidden]{display:none}
   .adm__hint{
     display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.55;color:#41546A;
@@ -1085,6 +1120,37 @@
   .adm__card.is-open .adm__chev .icon{transform:rotate(-90deg)}
   .adm__cardbody{display:none;padding:2px 12px 14px;border-top:1px solid var(--line)}
   .adm__card.is-open .adm__cardbody{display:block}
+  .adm__cardhead-row{display:flex;align-items:center;padding-right:8px}
+  .adm__cardhead-row .adm__cardhead{flex:1;min-width:0}
+  .adm__headdel{
+    flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+    background:#FFF6F5;border:1px solid #F3C6C2;color:#B42318;
+  }
+  .adm__headdel .icon{width:16px;height:16px;stroke-width:2.3}
+  .adm__toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+  .adm__toolbar .adm__btn{flex:1 1 150px}
+  .adm__toolbar .adm__btn--danger{flex:0 0 auto;margin-left:auto}
+  .adm__count{font-size:12px;font-weight:700;color:var(--muted);margin:0 2px 10px;letter-spacing:-.01em}
+  .adm__itemno{
+    flex:none;width:24px;height:24px;border-radius:8px;background:var(--navy-800);color:#fff;
+    font-size:11.5px;font-weight:800;display:grid;place-items:center;
+  }
+  .adm__itemname{
+    flex:1;min-width:0;font-size:13.5px;font-weight:800;color:var(--navy-800);letter-spacing:-.02em;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .adm__rowbars{display:flex;align-items:center;gap:6px;padding:0 12px 11px;background:#fff}
+  .adm__statseg{display:flex;flex:1;gap:4px;background:var(--sky-50);border:1px solid var(--line);border-radius:11px;padding:3px}
+  .adm__statseg button{
+    flex:1;min-height:34px;border-radius:8px;font-size:12.5px;font-weight:800;letter-spacing:-.03em;
+    color:var(--muted);background:transparent;padding:4px 2px;white-space:nowrap;
+    transition:background .15s ease,color .15s ease;
+  }
+  .adm__statseg button[aria-pressed="true"]{color:#fff}
+  .adm__statseg button[aria-pressed="true"][data-s="onsale"]{background:#12B76A}
+  .adm__statseg button[aria-pressed="true"][data-s="reserved"]{background:#F79009}
+  .adm__statseg button[aria-pressed="true"][data-s="sold"]{background:#667085}
+  .adm__rowbars .adm__btn{flex:none;padding:7px 11px}
   .adm__field{margin-top:12px}
   .adm__label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--sky-700);margin-bottom:5px}
   .adm__label span{font-weight:600;color:var(--muted);letter-spacing:0}
@@ -1288,6 +1354,7 @@
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.6s-8-4.7-8-10.2A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 8 3c0 5.5-8 10.2-8 10.2z"/></symbol>
   <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7.6" r="3.8"/><path d="M4.4 21.2a7.6 7.6 0 0 1 15.2 0"/></symbol>
   <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M12 3v5.4M12 15.6V21M4.2 7.4l4.7 2.7M15.1 13.9l4.7 2.7M19.8 7.4l-4.7 2.7M8.9 13.9l-4.7 2.7"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.2 22 20.4H2z"/><path d="M12 9.6v4.6M12 17.4h.01"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.4M12 7.8h.01"/></symbol>
   <symbol id="i-nav" viewBox="0 0 24 24"><path d="M20.4 3.6 3.6 10.2l7.2 3 3 7.2z"/></symbol>
@@ -1315,6 +1382,9 @@
       <a href="#visit">오시는 길</a>
     </nav>
     <div class="header__cta">
+      <a class="header__admin" href="#admin" aria-label="사장님 관리자 열기">
+        <svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg><span class="header__admin-label">관리자</span>
+      </a>
       <a class="header__phone" href="tel:01068897144" data-tel="phone">
         <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-txt="phone">010-6889-7144</span>
       </a>
@@ -1337,6 +1407,9 @@
         <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
       </button>
     </div>
+    <a class="drawer__admin" href="#admin">
+      <svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>관리자<small>매물·메뉴 관리</small>
+    </a>
     <a href="#services">서비스 안내</a>
     <a href="#sale">판매 중인 매물</a>
     <a href="#benefit">10% 할인 혜택</a>
@@ -2355,16 +2428,16 @@
   </div>
 
   <div class="adm__tabs" role="tablist" aria-label="관리자 메뉴">
-    <button class="adm__tab" role="tab" type="button" data-adm-tab="price" aria-selected="true">서비스·가격표</button>
-    <button class="adm__tab" role="tab" type="button" data-adm-tab="sale" aria-selected="false">판매 매물</button>
-    <button class="adm__tab" role="tab" type="button" data-adm-tab="basic" aria-selected="false">상단 메뉴·기본정보</button>
+    <button class="adm__tab" role="tab" type="button" data-adm-tab="sale" aria-selected="true">판매 매물</button>
+    <button class="adm__tab" role="tab" type="button" data-adm-tab="basic" aria-selected="false">메뉴·기본정보</button>
+    <button class="adm__tab" role="tab" type="button" data-adm-tab="price" aria-selected="false">서비스·가격표</button>
     <button class="adm__tab" role="tab" type="button" data-adm-tab="github" aria-selected="false">GitHub 연동</button>
   </div>
 
   <div class="adm__body">
-    <div class="adm__pane" id="admPanePrice" role="tabpanel"></div>
-    <div class="adm__pane" id="admPaneSale" role="tabpanel" hidden></div>
+    <div class="adm__pane" id="admPaneSale" role="tabpanel"></div>
     <div class="adm__pane" id="admPaneBasic" role="tabpanel" hidden></div>
+    <div class="adm__pane" id="admPanePrice" role="tabpanel" hidden></div>
     <div class="adm__pane" id="admPaneGithub" role="tabpanel" hidden></div>
   </div>
 
@@ -2466,6 +2539,9 @@
             '<svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>' +
           '</button>' +
         '</div>' +
+        '<a class="drawer__admin" href="#admin">' +
+          '<svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>관리자<small>매물·메뉴 관리</small>' +
+        '</a>' +
         list.filter(function (n) { return n.show !== false; }).map(function (n) {
           return '<a href="' + esc(n.href) + '"' + (n.jump ? ' data-tab-jump="' + esc(n.jump) + '"' : '') + '>' +
             esc(n.drawerLabel || n.label) + '</a>';
@@ -2616,9 +2692,35 @@
   }
 
   /* ---- 판매 매물 ---- */
+  /* ---- 판매 상태 (당근처럼 판매중 · 예약중 · 판매완료) ---- */
+  function statusKey(v) {
+    var s = String(v == null ? '' : v).replace(/\s+/g, '');
+    if (/예약/.test(s)) return 'reserved';
+    if (/완료|판매됨|거래완료|sold/i.test(s)) return 'sold';
+    return 'onsale';
+  }
+  function statusLabel(v) {
+    var k = statusKey(v);
+    return k === 'reserved' ? '예약 중' : k === 'sold' ? '판매 완료' : '판매 중';
+  }
+  function statusTagClass(v) {
+    var k = statusKey(v);
+    return k === 'reserved' ? 'sale__tag--reserved' : k === 'sold' ? 'sale__tag--sold' : 'sale__tag--live';
+  }
+  function normalizeSaleStatus() {
+    if (!data.sale || !data.sale.items) return;
+    data.sale.items.forEach(function (it) {
+      if (!it) return;
+      it.status = statusLabel(it.status);
+      if (it.visible === undefined) it.visible = true;
+    });
+  }
+
   function saleItemHtml(it) {
+    var sk = statusKey(it.status);
     var photos = (it.photos || []).filter(function (p) { return p && p.src; });
-    var h = '<article class="sale reveal" id="sale-' + esc(it.id || '') + '">';
+    var h = '<article class="sale reveal' + (sk === 'sold' ? ' sale--sold' : sk === 'reserved' ? ' sale--reserved' : '') + '" id="sale-' + esc(it.id || '') + '">';
+    if (sk === 'sold') h += '<span class="sale-sold-stamp"><svg class="icon" aria-hidden="true" style="width:13px;height:13px"><use href="#i-check"/></svg>판매 완료</span>';
     if (photos.length) {
       var main = photos[0];
       var thumbs = photos.slice(1, 4);
@@ -2638,7 +2740,7 @@
     }
 
     h += '<div class="sale__body"><div class="sale__tags">';
-    h += '<span class="sale__tag sale__tag--live"><span class="dot" aria-hidden="true"></span>' + esc(it.status || '판매 중') + '</span>';
+    h += '<span class="sale__tag ' + statusTagClass(it.status) + '"><span class="dot" aria-hidden="true"></span>' + esc(statusLabel(it.status)) + '</span>';
     (it.tags || []).forEach(function (t) { if (String(t).trim()) h += '<span class="sale__tag">' + esc(t) + '</span>'; });
     h += '</div>';
 
@@ -2665,11 +2767,14 @@
       h += '</dl>';
     }
     h += '<div class="sale__actions">' +
-      '<a class="btn btn--primary" href="tel:' + esc(data.site.phoneTel) + '" data-tel="phone">' +
+      '<a class="btn ' + (sk === 'sold' ? 'btn--line' : 'btn--primary') + '" href="tel:' + esc(data.site.phoneTel) + '" data-tel="phone">' +
         '<svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>' +
-        '<span>전화 문의 <span class="sale__num" data-txt="phone">' + esc(data.site.phone) + '</span></span></a>' +
-      '<button class="btn btn--line" type="button" data-sale-sms="' + esc(it.id || '') + '">' +
-        '<svg class="icon" aria-hidden="true"><use href="#i-msg"/></svg>문자로 문의</button>' +
+        (sk === 'sold'
+          ? '<span>비슷한 매물 문의 <span class="sale__num" data-txt="phone">' + esc(data.site.phone) + '</span></span>'
+          : '<span>전화 문의 <span class="sale__num" data-txt="phone">' + esc(data.site.phone) + '</span></span>') + '</a>' +
+      (sk === 'sold' ? '' :
+        '<button class="btn btn--line" type="button" data-sale-sms="' + esc(it.id || '') + '">' +
+          '<svg class="icon" aria-hidden="true"><use href="#i-msg"/></svg>문자로 문의</button>') +
       '</div>';
     if (it.foot) {
       h += '<p class="sale__foot"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>' + esc(it.foot) + '</span></p>';
@@ -2682,6 +2787,7 @@
     var sec = document.getElementById('sale');
     if (!sec) return;
     var S = data.sale || { items: [] };
+    normalizeSaleStatus();
     var items = (S.items || []).filter(function (i) { return i.visible !== false; });
     var heroLink = document.getElementById('heroSaleLink');
     if (!items.length) {
@@ -3116,6 +3222,10 @@
     h += '<div class="adm__seg" role="tablist">' + tabs.map(function (t, i) {
       return '<button class="adm__segbtn" role="tab" type="button" aria-selected="' + (i === priceTab) + '" data-act="ptab" data-i="' + i + '">' + esc(t.label) + '</button>';
     }).join('') + '</div>';
+    h += '<div class="adm__toolbar" style="margin:2px 0 12px">' +
+      '<button class="adm__btn adm__btn--mini" type="button" data-act="tabadd"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>탭 추가</button>' +
+      (tabs.length > 1 ? '<button class="adm__btn adm__btn--mini adm__btn--danger" type="button" data-act="tabdel" data-i="' + priceTab + '">이 탭 삭제</button>' : '') +
+      '</div>';
     h += '<div class="adm__card is-open"><div class="adm__cardbody" style="border-top:0">';
     h += fieldRow('탭 이름', 'prices.tabs.' + priceTab + '.label', tab.label, { ph: '벽걸이' });
     h += '<div class="adm__row" style="margin-top:12px">' +
@@ -3129,17 +3239,34 @@
     var base = 'sale.items.' + i;
     var key = 's' + i;
     var open = !!openCards[key];
-    var h = '<div class="adm__card' + (open ? ' is-open' : '') + '">';
+    var sk = statusKey(it.status);
+    var h = '<div class="adm__card' + (open ? ' is-open' : '') + '" id="admSale' + i + '">';
+    h += '<div class="adm__cardhead-row">';
     h += '<button class="adm__cardhead" type="button" data-act="toggle" data-i="' + key + '">' +
       '<span><b>' + esc(it.name || '새 매물') + '</b><small>' +
-      (it.visible === false ? '판매완료·숨김' : '판매 중') + ' · ' + (it.price ? fmt(it.price) + '원' : '가격 없음') + ' · 사진 ' + ((it.photos || []).length) + '장</small></span>' +
-      '<span class="adm__chev"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>';
+      (it.visible === false ? '홈페이지 숨김 · ' : '') + statusLabel(it.status) + ' · ' +
+      (it.price ? fmt(it.price) + '원' : '가격 없음') + ' · 사진 ' + ((it.photos || []).length) + '장</small></span>' +
+      '<span class="adm__chev"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>' +
+      '</div>';
+    h += '<div class="adm__rowbars">' +
+      '<div class="adm__statseg" role="group" aria-label="판매 상태">' +
+        '<button type="button" data-act="setstatus" data-i="' + i + '" data-s="onsale" aria-pressed="' + (sk === 'onsale') + '">판매중</button>' +
+        '<button type="button" data-act="setstatus" data-i="' + i + '" data-s="reserved" aria-pressed="' + (sk === 'reserved') + '">예약중</button>' +
+        '<button type="button" data-act="setstatus" data-i="' + i + '" data-s="sold" aria-pressed="' + (sk === 'sold') + '">판매완료</button>' +
+      '</div>' +
+      '<button class="adm__btn adm__btn--mini" type="button" data-act="editsale" data-i="' + i + '">수정</button>' +
+      '<button class="adm__btn adm__btn--mini adm__btn--danger" type="button" data-act="delsale" data-i="' + i + '">삭제</button>' +
+      '</div>';
     h += '<div class="adm__cardbody">';
-    h += '<label class="adm__toggle"><input type="checkbox" data-bind="' + base + '.visible" data-chk="1"' + (it.visible !== false ? ' checked' : '') + '>홈페이지에 판매 중으로 표시 (끄면 판매완료로 숨김)</label>';
+    h += '<label class="adm__toggle"><input type="checkbox" data-bind="' + base + '.visible" data-chk="1"' + (it.visible !== false ? ' checked' : '') + '>손님 홈페이지 매물 목록에 보이기 (끄면 목록에서 숨김)</label>';
     h += fieldRow('매물 이름', base + '.name', it.name, { ph: '캐리어 창문형 7평 냉난방기' });
     h += '<div class="adm__two">' +
       fieldRow('모델명', base + '.model', it.model, { ph: 'AWQ07VHW' }) +
-      fieldRow('상태 표시', base + '.status', it.status, { ph: '판매 중' }) +
+      fieldRow('판매 상태', base + '.status', statusLabel(it.status), { type: 'select', options: [
+        { v: '판매 중', t: '판매중 (초록 배지)' },
+        { v: '예약 중', t: '예약중 (주황 배지)' },
+        { v: '판매 완료', t: '판매완료 (회색 배지)' }
+      ] }) +
       fieldRow('태그 (쉼표)', base + '.tagsText', it.tagsText !== undefined ? it.tagsText : (it.tags || []).join(', '), { ph: '중고 · 창문형' }) +
       '</div>';
     h += fieldRow('소개 문구', base + '.lead', it.lead, { type: 'textarea', ph: '냉방과 난방이 한 대로 되는…' });
@@ -3189,12 +3316,31 @@
     var box = $('#admPaneSale');
     if (!box) return;
     var S = data.sale || (data.sale = { items: [] });
+    normalizeSaleStatus();
+    S.items = S.items || [];
+    var total = S.items.length;
+    var onSale = S.items.filter(function (it) { return it.visible !== false; }).length;
+    var cOn = S.items.filter(function (it) { return statusKey(it.status) === 'onsale'; }).length;
+    var cRe = S.items.filter(function (it) { return statusKey(it.status) === 'reserved'; }).length;
+    var cSold = S.items.filter(function (it) { return statusKey(it.status) === 'sold'; }).length;
     var h = '<p class="adm__hint"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>' +
-      '<span>판매 중인 매물만 손님 화면에 나옵니다. 판매되면 체크를 꺼서 숨기면 됩니다.</span></p>';
+      '<span>당근처럼 <b>판매중 · 예약중 · 판매완료</b>를 매물마다 버튼 하나로 바꿀 수 있습니다. 바꾼 뒤에는 맨 아래 <b>[저장하고 홈페이지 반영하기]</b>를 눌러야 손님 화면이 바뀝니다. 지우려면 <b>삭제</b>.</span></p>';
+    h += '<div class="adm__toolbar">' +
+      '<button class="adm__btn adm__btn--primary" type="button" data-act="addsale">' +
+        '<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>새 매물 올리기</button>' +
+      '</div>';
+    h += '<p class="adm__count">전체 ' + total + '건 · 판매중 ' + cOn + ' · 예약중 ' + cRe + ' · 판매완료 ' + cSold +
+      ' · 손님 화면 ' + onSale + '건' + (total - onSale ? ' (숨김 ' + (total - onSale) + ')' : '') + '</p>';
+    h += '<div class="adm__card' + (openCards['s_head'] ? ' is-open' : '') + '">' +
+      '<button class="adm__cardhead" type="button" data-act="toggle" data-i="s_head"><span><b>판매 섹션 문구</b><small>제목 · 설명</small></span>' +
+      '<span class="adm__chev"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>' +
+      '<div class="adm__cardbody">';
     h += fieldRow('섹션 제목', 'sale.title', S.title, { type: 'textarea', raw: true, hint: '줄을 바꿀 곳에 <br>' });
     h += fieldRow('섹션 설명', 'sale.desc', S.desc, { type: 'textarea' });
-    h += (S.items || []).map(saleEditor).join('');
-    h += '<button class="adm__btn adm__btn--primary" type="button" data-act="addsale" style="width:100%"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>매물 추가</button>';
+    h += '</div></div>';
+    h += S.items.map(saleEditor).join('');
+    h += '<button class="adm__btn adm__btn--primary" type="button" data-act="addsale" style="width:100%">' +
+      '<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>새 매물 올리기</button>';
     box.innerHTML = h;
   }
 
@@ -3205,16 +3351,33 @@
     var h = '<p class="adm__hint"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>' +
       '<span>상단 메뉴 이름과 표시 여부, 첫 화면 문구, 영업시간·전화번호, About 문구를 고칩니다.</span></p>';
 
-    h += '<div class="adm__card is-open"><button class="adm__cardhead" type="button" data-act="toggle" data-i="b_nav"><span><b>상단 메뉴</b><small>이름 · 표시 여부</small></span><span class="adm__chev"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button><div class="adm__cardbody">';
+    h += '<div class="adm__card is-open"><button class="adm__cardhead" type="button" data-act="toggle" data-i="b_nav"><span><b>상단 메뉴</b><small>이름 · 순서 · 링크 · 추가/삭제</small></span><span class="adm__chev"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button><div class="adm__cardbody">';
+    h += '<p class="adm__hint" style="margin:10px 0 0"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>▲▼ 로 순서를 바꾸고, 휴지통으로 메뉴를 지웁니다. 링크는 <b>#services</b> 처럼 홈페이지 안의 위치를 적습니다.</span></p>';
+    var jumpOpts = [{ v: '', t: '바로가기 없음' }].concat(((data.prices && data.prices.tabs) || []).map(function (t) {
+      return { v: t.key, t: t.label + ' 탭으로 바로가기' };
+    }));
     (data.nav || []).forEach(function (n, i) {
       var b = 'nav.' + i;
       h += '<div class="adm__item">' +
-        '<label class="adm__toggle"><input type="checkbox" data-bind="' + b + '.show" data-chk="1"' + (n.show !== false ? ' checked' : '') + '>메뉴에 표시</label>' +
-        fieldRow('상단 메뉴 이름', b + '.label', n.label) +
-        fieldRow('모바일 메뉴 이름', b + '.drawerLabel', n.drawerLabel || n.label) +
-        '<label class="adm__toggle"><input type="checkbox" data-bind="' + b + '.top" data-chk="1"' + (n.top !== false ? ' checked' : '') + '>PC·상단 메뉴에도 표시</label>' +
+        '<div class="adm__itemtop">' +
+          '<span class="adm__itemno">' + (i + 1) + '</span>' +
+          '<span class="adm__itemname">' + esc(n.label || '새 메뉴') + (n.show === false ? ' <span style="color:#B42318">(숨김)</span>' : '') + '</span>' +
+          '<button class="adm__iconbtn" type="button" data-act="navup" data-i="' + i + '" aria-label="위로">▲</button>' +
+          '<button class="adm__iconbtn" type="button" data-act="navdown" data-i="' + i + '" aria-label="아래로">▼</button>' +
+          '<button class="adm__iconbtn adm__iconbtn--danger" type="button" data-act="navdel" data-i="' + i + '" aria-label="메뉴 삭제"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button>' +
+        '</div>' +
+        fieldRow('메뉴 이름 (PC 상단)', b + '.label', n.label, { ph: '서비스' }) +
+        fieldRow('메뉴 이름 (모바일 메뉴)', b + '.drawerLabel', n.drawerLabel || n.label, { ph: '서비스 안내' }) +
+        fieldRow('링크', b + '.href', n.href, { ph: '#services', hint: '#위치 또는 https://' }) +
+        fieldRow('누르면 열 표', b + '.jump', n.jump || '', { type: 'select', options: jumpOpts }) +
+        '<div class="adm__two">' +
+          '<label class="adm__toggle"><input type="checkbox" data-bind="' + b + '.show" data-chk="1"' + (n.show !== false ? ' checked' : '') + '>메뉴에 표시</label>' +
+          '<label class="adm__toggle"><input type="checkbox" data-bind="' + b + '.top" data-chk="1"' + (n.top !== false ? ' checked' : '') + '>PC 상단에도 표시</label>' +
+        '</div>' +
         '</div>';
     });
+    h += '<button class="adm__btn adm__btn--primary" type="button" data-act="navadd" style="width:100%;margin-top:10px">' +
+      '<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>메뉴 추가</button>';
     h += '</div></div>';
 
     h += '<div class="adm__card is-open"><button class="adm__cardhead" type="button" data-act="toggle" data-i="b_hero"><span><b>첫 화면(히어로) 문구</b><small>큰 제목 · 소개 · 판매 배너</small></span><span class="adm__chev"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button><div class="adm__cardbody">';
@@ -3324,7 +3487,7 @@
 
   function activePaneName() {
     var b = $('.adm__tab[aria-selected="true"]', adm);
-    return b ? b.getAttribute('data-adm-tab') : 'price';
+    return b ? b.getAttribute('data-adm-tab') : 'sale';
   }
 
   /* ---- 관리자 이벤트 ---- */
@@ -3353,6 +3516,20 @@
         return;
       }
       if (act === 'ptab') { priceTab = Number(a[0]); renderPricePane(); return; }
+      if (act === 'tabadd') {
+        tabs.push({ key: 'tab' + Date.now(), label: '새 탭', cleanHead: null, note: null, cards: [] });
+        priceTab = tabs.length - 1;
+        afterStructure('price'); return;
+      }
+      if (act === 'tabdel') {
+        var tx = Number(a[0]);
+        if (tabs.length <= 1) { admStatus('탭은 최소 한 개는 남겨두어야 합니다.', 'err'); return; }
+        var tt = tabs[tx] || {};
+        if (!confirm('"' + (tt.label || '이름 없는 탭') + '" 탭과 그 안의 카드 ' + ((tt.cards || []).length) + '개를 삭제할까요?\n[저장하고 홈페이지 반영하기]를 눌러야 홈페이지에서도 사라집니다.')) return;
+        tabs.splice(tx, 1);
+        priceTab = Math.min(priceTab, tabs.length - 1);
+        afterStructure('price'); return;
+      }
 
       if (act === 'addcard') {
         var ti = Number(a[0]);
@@ -3391,6 +3568,29 @@
         afterStructure('price'); return;
       }
 
+      if (act === 'setstatus') {
+        var stItem = (data.sale.items || [])[Number(a[0])];
+        if (!stItem) return;
+        var stKey = b.getAttribute('data-s');
+        stItem.status = stKey === 'reserved' ? '예약 중' : stKey === 'sold' ? '판매 완료' : '판매 중';
+        if (stKey !== 'sold') stItem.visible = true;
+        afterStructure('sale');
+        admStatus('"' + (stItem.name || '매물') + '" 상태를 [' + stItem.status + ']로 바꿨습니다. 맨 아래 [저장하고 홈페이지 반영하기]를 누르면 손님 화면에 반영됩니다.', 'ok');
+        return;
+      }
+      if (act === 'editsale') {
+        var edIdx = Number(a[0]);
+        openCards['s' + edIdx] = true;
+        renderSalePane();
+        var edCard = document.getElementById('admSale' + edIdx);
+        if (edCard) {
+          edCard.classList.add('is-open');
+          try { edCard.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { edCard.scrollIntoView(); }
+          var edName = edCard.querySelector('[data-bind="sale.items.' + edIdx + '.name"]');
+          if (edName) setTimeout(function () { try { edName.focus({ preventScroll: true }); } catch (e) { } }, 420);
+        }
+        return;
+      }
       if (act === 'addsale') {
         data.sale = data.sale || { items: [] };
         data.sale.items.push({
@@ -3401,13 +3601,39 @@
         afterStructure('sale'); return;
       }
       if (act === 'delsale') {
-        if (!confirm('이 매물을 삭제할까요?')) return;
-        data.sale.items.splice(Number(a[0]), 1);
-        afterStructure('sale'); return;
+        var delIdx = Number(a[0]);
+        var delItem = (data.sale.items || [])[delIdx];
+        if (!delItem) return;
+        if (!confirm('"' + (delItem.name || '이 매물') + '" 을(를) 삭제할까요?\n삭제한 매물은 되돌릴 수 없고, [저장하고 홈페이지 반영하기]를 눌러야 홈페이지에서도 사라집니다.')) return;
+        data.sale.items.splice(delIdx, 1);
+        afterStructure('sale');
+        admStatus('매물을 목록에서 삭제했습니다. 아래 [저장하고 홈페이지 반영하기]를 눌러야 홈페이지에서도 사라집니다.', 'info');
+        return;
       }
       if (act === 'saleup' || act === 'saledown') {
         move(data.sale.items, Number(a[0]), act === 'saleup' ? -1 : 1);
         afterStructure('sale'); return;
+      }
+      if (act === 'navadd') {
+        data.nav = data.nav || [];
+        data.nav.push({ label: '새 메뉴', drawerLabel: '새 메뉴', href: '#top', jump: '', show: true, top: true });
+        afterStructure('basic');
+        admStatus('메뉴를 하나 추가했습니다. 이름과 링크를 고친 뒤 저장해 주세요.', 'info');
+        return;
+      }
+      if (act === 'navdel') {
+        var nIdx = Number(a[0]);
+        var nItem = (data.nav || [])[nIdx];
+        if (!nItem) return;
+        if (!confirm('상단 메뉴 "' + (nItem.label || nItem.drawerLabel || '') + '" 을(를) 삭제할까요?')) return;
+        data.nav.splice(nIdx, 1);
+        afterStructure('basic');
+        admStatus('메뉴를 삭제했습니다. [저장하고 홈페이지 반영하기]를 눌러야 홈페이지에 반영됩니다.', 'info');
+        return;
+      }
+      if (act === 'navup' || act === 'navdown') {
+        move(data.nav, Number(a[0]), act === 'navup' ? -1 : 1);
+        afterStructure('basic'); return;
       }
       if (act === 'addspec') {
         var it8 = data.sale.items[Number(a[0])];
@@ -3494,7 +3720,8 @@
     CH.renderSoon();
     markDraft();
     if (pane === 'price') renderPricePane();
-    else renderSalePane();
+    else if (pane === 'sale') renderSalePane();
+    else if (pane === 'basic') renderBasicPane();
   }
 
   function move(arr, i, dir) {
