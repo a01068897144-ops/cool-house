@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "adminPassHash": {
     "v": 1,
     "salt": "9b6015b28618293cd58163c311af2cbe",
     "hash": "138b1f9faede50bcad33ce7e0a10d1cedb60b8d0ba4fdabc74d8317d5130b065"
   },
-  "updated": "2026-12-05T16:18:21+09:00",
+  "updated": "2026-12-07T17:29:51+09:00",
   "site": {
     "brand": "쿨하우스",
     "brandSub": "에어컨 홈케어",
@@ -40,12 +40,12 @@
       "show": true
     },
     {
-      "label": "판매 중인 매물",
+      "label": "판매제품",
       "drawerLabel": "판매 중인 매물",
       "href": "#sale",
       "jump": "",
       "show": true,
-      "top": false
+      "top": true
     },
     {
       "label": "할인혜택",
